@@ -2,10 +2,10 @@
 title: 나만의 Edge Delivery Services 프로젝트 가져오기
 description: 기존 Adobe Edge Delivery Services 프로젝트를 Adobe LLM 앱 작업에 연결합니다.
 hidefromtoc: true
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '900'
-ht-degree: 2%
+source-wordcount: '901'
+ht-degree: 1%
 ---
 
 # 자체 EDS 프로젝트 가져오기 {#bring-your-own-eds}
@@ -14,7 +14,7 @@ ht-degree: 2%
 >
 >LLM 앱은 모든 AEM Sites Cloud Service 고객이 자체 앱을 개발하고 관리할 수 있습니다. 계량이 시작되면 각 앱 호출은 고객의 AEM Sites 콘텐츠 요청에 계산됩니다. Adobe은 계량 시행 전 계량 요율과 시작 날짜를 발표합니다.
 
-이 안내서를 사용하여 호환되는 기존 Edge Delivery Services(EDS) 프로젝트를 연결하거나 직접 만든 작업에 위젯을 추가할 수 있습니다. 기존 프로젝트는 선택 사항입니다. 고유한 인프라를 설정하면 기본 경로는 [인프라 설정](/help/guides/create-app.md) 중에 플랫폼이 초기화하는 빈 저장소 두 개로 시작됩니다.
+이 안내서를 사용하여 호환되는 기존 Edge Delivery Services(EDS) 프로젝트를 연결하거나 직접 만든 작업에 위젯을 추가할 수 있습니다. 기존 프로젝트는 선택 사항입니다. 고유한 저장소를 사용하는 경우 [앱을 만들 때](/help/guides/create-app.md#your-own-repositories) 플랫폼이 초기화하는 빈 저장소 두 개로 기본 경로가 시작됩니다.
 
 플랫폼에서 위젯을 자동으로 만든 경우 [생성된 위젯 사용자 지정](/help/guides/widgets.md)을 대신 따르십시오. 생성된 프로젝트에는 여기에 설명된 SDK 파일, 블록, 컨텐츠 및 작업 구성이 이미 포함되어 있습니다.
 

@@ -1,9 +1,9 @@
 ---
 title: 처음부터 작업 만들기
-description: 작업 메타데이터를 정의하고, 핸들러를 구현하고, EDS 위젯을 연결하고, 테스트하고, Adobe LLM 앱과 함께 배포합니다.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+description: Adobe LLM 앱에서 작업을 정의한 다음 AI 코딩 도우미를 사용하여 또는 손으로 핸들러와 EDS 위젯을 빌드하고 테스트한 다음 배포합니다.
+source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
 workflow-type: tm+mt
-source-wordcount: '1582'
+source-wordcount: '2431'
 ht-degree: 0%
 ---
 
@@ -17,21 +17,102 @@ ht-degree: 0%
 >
 >이 안내서에서는 Adobe EDS(Edge Delivery Services)에 대해 기본적으로 잘 알고 있다고 가정합니다. EDS를 처음 사용하는 경우 위젯에 연결하기 전에 먼저 [EDS 개발자 자습서](https://www.aem.live/developer/tutorial) 및 [블록 살펴보기](https://www.aem.live/docs/exploring-blocks)를 읽고 필수 사항(블록, `decorate` 함수 및 EDS 프로젝트 구조)을 알아보십시오.
 
-플랫폼에서 생성하지 않은 기능을 추가합니다. [!DNL LLM Apps]에서 작업을 정의하고 연결된 저장소에 해당 처리기를 작성한 다음 필요한 경우 위젯을 추가합니다.
+플랫폼에서 생성하지 않은 기능을 추가합니다. [!DNL LLM Apps]에서 작업을 정의한 다음 해당 처리기를 빌드하고, 작업이 시각적 결과를 표시하는 경우 해당 위젯을 빌드합니다.
 
-**이 안내서:** 동작을 정의하고 해당 처리기를 구현하며 선택적 위젯을 연결하는 방법을 알아봅니다. 작업을 로컬에서 테스트하고 앱을 배포한 다음 지원되는 LLM 플랫폼에서 작업을 시도하십시오.
+**이 안내서:** AI 코딩 도우미를 사용하여 처리기와 위젯을 자동으로 쓰고 확인하는 새 작업을 만드는 방법을 알아봅니다. 이후 섹션에서는 검토 또는 직접 작업을 구축하기 위해 각 부분을 자세히 설명합니다.
 
-첫 번째 앱의 경우 [인프라 설정](/help/guides/create-app.md)으로 시작한 다음 [작업 만들기](/help/guides/creating-actions.md)로 시작하십시오. 작업 만들기 안내서에서는 웹 사이트에서 자동 생성 및 수동 만들기에 대해 설명합니다.
+첫 번째 앱의 경우 [앱을 만들기](/help/guides/create-app.md)로 시작한 다음 [작업을 만들기](/help/guides/creating-actions.md)합니다. 작업 만들기 안내서에서는 웹 사이트에서 자동 생성 및 수동 만들기에 대해 설명합니다.
 
 ## 시작하기에 앞서
 
 다음이 필요합니다.
 
-- 기존 LLM 앱.
-- 연결된 처리기 저장소입니다.
-- 종속성이 설치된 저장소의 로컬 복제
-- 작업에 위젯이 표시되는 경우 EDS 프로젝트입니다.
-- 프로덕션 결과에 대한 명확한 API 또는 데이터 소스.
+- LLM 앱.
+- 앱의 핸들러 및 EDS 저장소에 액세스합니다. 플레이그라운드 앱의 경우 [자신을 공동 작업자로 초대](/help/guides/create-app.md#playground-repository-access)합니다.
+
+## 액션이 일치하는 방식
+
+작업에는 각각 다른 위치에 최대 4개의 부품이 있습니다.
+
+| 부분 | Where it live | 설명 |
+|---|---|---|
+| 작업 메타데이터 | [!DNL LLM Apps] UI | 이름, 코드 식별자, 설명, 입력 매개 변수 및 위젯 설정. LLM 플랫폼은 설명을 사용하여 작업을 호출할 시기를 결정합니다. |
+| 핸들러 | 처리기 리포지토리, `actions/<code-identifier>/index.js` | LLM 플랫폼에서 작업을 호출할 때 실행됩니다. `content`의 텍스트와 `structuredContent`의 위젯에 대한 데이터를 반환합니다. |
+| 위젯 블록 | EDS 저장소, `blocks/<code-identifier>/` | LLM 플랫폼 내에서 처리기의 `structuredContent`을(를) 렌더링합니다. |
+| 위젯 페이지 | EDS 콘텐츠, 게시됨 | 블록이 포함된 페이지입니다. 해당 URL은 작업의 **[!UICONTROL 위젯 URL]**&#x200B;입니다. |
+
+사용자의 프롬프트가 작업과 일치하면 LLM 플랫폼이 핸들러를 호출합니다. 그런 다음 위젯 페이지를 로드하고 핸들러 결과를 블록에 전달합니다. 텍스트 전용 작업에는 메타데이터와 핸들러만 필요합니다.
+
+## AI 코딩 도우미를 사용하여 작업 빌드 {#build-with-ai}
+
+각 처리기 리포지토리에는 `.claude/skills/`의 에이전트 스킬 `llm-apps-action-author`이(가) 포함되어 있습니다. 에이전트 스킬은 AI 코딩 도우미가 매칭 작업을 위해 로드하는 명령어 및 스크립트 세트이다. 작업의 코드 식별자 및 입력 매개 변수가 주어지면 이 기술은 도우미에게 다음 작업을 안내합니다.
+
+- 핸들러, 해당 테스트 및 예제 입력을 기록합니다.
+- 핸들러가 반환하는 데이터를 정확히 읽을 수 있도록 EDS 위젯 블록을 씁니다.
+- 처리기와 블록 간에 테스트, 린트 및 계약 확인을 실행합니다.
+- URL이 채워진 [!DNL LLM Apps]의 나머지 단계 및 EDS 콘텐츠를 알려줍니다.
+
+도우미를 사용하여 작업을 작성하려면 다음을 수행합니다.
+
+1. [작업 메타데이터 만들기](#create-the-action-metadata)에 설명된 대로 [!DNL LLM Apps]에서 작업을 만듭니다. **[!UICONTROL 코드 식별자]** 및 입력 매개 변수를 참고하십시오. 작업을 설명하는 방법을 잘 모를 경우 저장하기 전에 도우미에게 설명에 대한 도움을 요청하십시오.
+1. 핸들러 저장소 및 EDS 저장소를 동일한 상위 폴더로 복제합니다.
+
+   ```text
+   my-app/        ← handler repository
+   my-app-eds/    ← EDS repository
+   ```
+
+   이 기술은 `-eds` 접미사가 있는 핸들러 리포지토리와 같은 EDS 리포지토리를 찾습니다. 그렇지 않으면 프롬프트에 EDS 저장소 경로를 포함합니다.
+
+1. AI 코딩 도우미에서 핸들러 저장소를 엽니다. 도우미가 `.claude/skills/`에서 기술을 자동으로 로드하지 않는 경우 &quot;`.claude/skills/llm-apps-action-author/SKILL.md`을(를) 읽고 팔로우하십시오&quot;라는 메시지를 표시하세요.
+1. 코드 식별자, 입력 매개 변수, 작업에 위젯이 있는지 여부 및 수행할 작업을 지정하는 프롬프트를 입력합니다. 아래 예를 참조하십시오.
+1. 변경 사항 및 요약을 검토합니다. 그런 다음 도우미 목록의 단계를 완료합니다. 두 저장소 모두 푸시, [위젯 페이지 게시](#publish-the-widget-page), 위젯 URL 설정, [배포 및 테스트](#deploy-and-test).
+
+### 프롬프트 예
+
+API를 호출하는 위젯을 사용한 작업:
+
+```text
+I created the action search-products in LLM Apps. Its parameters are category
+(string, optional) and query (string, optional). Implement the handler: call the
+product API whose origin is in the PRODUCT_API_ORIGIN app variable and return the
+matching products. Create its EDS widget block in ../my-app-eds that shows the
+products as cards.
+```
+
+자리 표시자 작업, 전체 흐름을 먼저 시도하려면:
+
+```text
+I created the action savings-calculator with no parameters. Write a placeholder
+handler and a static EDS widget block for it.
+```
+
+텍스트 전용 작업:
+
+```text
+Implement the text-only action order-status. It takes order_id (string, required)
+and returns the order status as text. It has no widget.
+```
+
+아직 존재하지 않는 작업:
+
+```text
+I want an action that compares two products side by side. Walk me through creating
+it in LLM Apps, help me write its description, then implement it.
+```
+
+기존 작업으로 변경:
+
+```text
+I added the parameter max_results (integer, optional) to search-products in
+LLM Apps. Update the handler, tests, and widget block.
+```
+
+>[!IMPORTANT]
+>
+>생성된 코드를 병합하기 전에 기여도를 검토하는 것과 같이 검토하십시오. 어시스턴트는 작동하고 테스트된 시작점을 만듭니다. API 및 최종 위젯 디자인에 대한 오류 처리와 같은 프로덕션 동작은 사용자가 담당합니다.
+
+이 안내서의 나머지 부분에서는 각 단계에 대해 자세히 설명합니다. 이를 사용하여 도우미의 작업을 검토하거나 손으로 작업을 작성합니다.
 
 ## 작업 계획
 
@@ -60,7 +141,7 @@ Widget: product cards
 
 관련된 작업이지만 다른 작업은 별도로 유지합니다. 작업에 입력, 위험 및 확인 요구 사항이 다르므로 제품 검색 및 제품 구매에 대해 별도의 작업을 사용하십시오.
 
-## 작업 메타데이터 만들기
+## 작업 메타데이터 만들기 {#create-the-action-metadata}
 
 앱을 열고 **[!UICONTROL 작업]**&#x200B;을 선택한 다음 **[!UICONTROL 작업 만들기]**&#x200B;를 선택합니다.
 
@@ -190,7 +271,7 @@ https://main--<repo>--<owner>.aem.live/<widget-page>
 
 ![새 작업 만들기 — 리소스, 연결, 프레임, 리디렉션 및 기본 URI 도메인 목록이 있는 CSP 구성](/help/assets/guide-create-action/widget-csp.png)
 
-EDS 프로젝트 또는 위젯 페이지가 아직 없는 경우 [자신의 EDS 프로젝트 가져오기](/help/guides/bring-your-own-eds.md)를 완료한 다음 작업으로 돌아갑니다.
+위젯 페이지가 아직 존재하지 않는 경우 템플릿 URL을 지금은 비워 둡니다. [위젯 페이지를 게시](#publish-the-widget-page)한 후 완료하십시오.
 
 ## 작업 저장
 
@@ -388,21 +469,110 @@ MCP 검사기 또는 `curl`을(를) 사용하여 다음을 수행합니다.
 3. `content` 및 `structuredContent`을(를) 확인합니다.
 4. 잘못되고 빈 요청을 테스트합니다.
 
-## 위젯 연결 및 테스트
+## 위젯 블록 빌드 {#build-the-widget-block}
 
-작업에 위젯이 있는 경우:
+텍스트 전용 작업인 경우 이 섹션을 건너뜁니다.
 
-1. 위젯에서 처리기의 `structuredContent`을(를) 읽도록 합니다.
-2. `textContent`과(와) 같은 안전한 DOM API를 사용하여 외부 값을 렌더링합니다.
-3. 로드, 빈 및 오류 상태를 추가합니다.
-4. 로컬에서 EDS 페이지를 미리 봅니다.
-5. CSP, CORS 및 위젯 URL을 확인합니다.
+위젯은 EDS 저장소의 Edge Delivery Services 블록입니다. 작업의 코드 식별자 뒤에 블록 폴더 이름을 지정합니다.
 
-[EDS 프로젝트 가져오기](/help/guides/bring-your-own-eds.md)를 참조하십시오.
+```text
+blocks/
+└── search-products/
+    ├── search-products.js
+    └── search-products.css
+```
 
-## 배포 및 테스트
+위젯 페이지에는 이 이름으로 블록이 로드되므로 이름이 정확하게 일치해야 합니다.
 
-1. 핸들러 및 위젯 변경 사항을 커밋하고 푸시합니다.
+블록은 표준 EDS `decorate` 함수를 내보냅니다. LLM 플랫폼에서 위젯 스크립트 `aem-embed.js`이(가) 브리지를 두 번째 인수로 전달하고 블록에서 `bridge.toolResult`의 처리기 결과를 읽습니다.
+
+```javascript
+// Sample data with the same shape as the handler's structuredContent.
+const PREVIEW_RESULT = {
+  products: [{ id: 'P-100', name: 'Product A', price: '$20' }],
+  total: 1
+};
+
+function render(block, data, isError) {
+  const products = Array.isArray(data?.products) ? data.products : [];
+  if (isError || products.length === 0) {
+    const message = document.createElement('p');
+    message.textContent = isError ? 'Product search is unavailable.' : 'No matching products were found.';
+    block.replaceChildren(message);
+    return;
+  }
+  const list = document.createElement('ul');
+  products.forEach((product) => {
+    const item = document.createElement('li');
+    item.textContent = `${product.name} – ${product.price}`;
+    list.append(item);
+  });
+  block.replaceChildren(list);
+}
+
+export default async function decorate(block, bridge) {
+  const live = bridge?.isConnected && bridge.hostContext?.preview !== true;
+  if (!live) {
+    render(block, PREVIEW_RESULT, false);
+    return;
+  }
+  const result = await bridge.toolResult;
+  render(block, result?.structuredContent, result?.isError);
+  bridge.autoResize(block);
+}
+```
+
+다음 규칙을 따르십시오.
+
+- 처리기가 `structuredContent`에서 반환하는 것과 동일한 속성 이름을 읽습니다. 처리기에서 `products` 및 `total`을(를) 반환합니다.
+- `PREVIEW_RESULT`을(를) 처리기의 실제 결과와 같은 모양으로 유지합니다. LLM 플랫폼이 연결되지 않은 경우 미리보기가 표시됩니다.
+- 브리지를 사용하기 전에 `bridge?.isConnected`을(를) 확인하십시오. 직접 EDS 페이지 보기에는 연결된 브리지가 없으며, `toolResult`은(는) 브리지가 없으면 확인되지 않습니다.
+- 빈 위젯이 아닌 빈 및 오류 상태를 표시합니다.
+- `textContent`과(와) 같은 안전한 DOM API를 사용하여 외부 값을 렌더링합니다. 외부 데이터를 HTML에 연결하지 마십시오.
+- 블록의 CSS 범위를 블록 클래스로 지정합니다(예: `.search-products`).
+
+샘플 데이터로 블록을 미리 보려면 EDS 저장소에서 로컬 EDS 서버를 시작합니다.
+
+```bash
+npx -y @adobe/aem-cli up
+```
+
+`http://localhost:3000/tools/widget-preview.html?block=search-products`을(를) 엽니다. 생성된 EDS 프로젝트에는 이 미리보기 페이지가 포함되어 있으며 콘텐츠 페이지는 필요하지 않습니다.
+
+호스트 스타일, 후속 메시지 및 다른 작업 호출과 같은 전체 브리지 API에 대해서는 [생성된 위젯 사용자 지정](/help/guides/widgets.md)을 참조하십시오.
+
+## 위젯 페이지 게시 {#publish-the-widget-page}
+
+텍스트 전용 작업인 경우 이 섹션을 건너뜁니다.
+
+1. 블록을 커밋하고 EDS 저장소로 푸시합니다. `main` 분기로 병합하면 블록 코드가 게시됩니다.
+1. EDS 콘텐츠 소스에서 위젯에 대한 페이지를 만듭니다. 생성된 작업은 `/eds-widgets/<code-identifier>-demo` 경로를 사용합니다(예: `/eds-widgets/search-products-demo`).
+1. 페이지에 표 하나를 추가합니다. 단일 헤더 셀은 코드 식별자인 블록 이름입니다.
+
+   | 검색 제품 |
+   |---|
+   |   |
+
+1. 페이지를 미리 보고 게시합니다.
+1. 페이지 URL에 `.plain.html`을(를) 추가하면 페이지가 반환되고 `search-products` 블록이 포함되어 있는지 확인하십시오.
+
+그런 다음 [!DNL LLM Apps]에서 작업을 열고 **[!UICONTROL LLM 위젯 세부 정보]**&#x200B;를 선택합니다. **[!UICONTROL 템플릿 URL]**&#x200B;에 다음을 입력하십시오.
+
+```text
+Script URL:
+https://main--<repo>--<owner>.aem.page/scripts/aem-embed.js
+
+Widget URL:
+https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
+```
+
+EDS 사이트가 페이지를 제공하는 원본을 사용하십시오. EDS 사이트 이름은 GitHub 저장소 및 소유자 이름과 다를 수 있습니다. 해당 원본을 **[!UICONTROL CSP 구성]** 연결 및 리소스 도메인과 위젯이 로드되는 다른 원본에 추가합니다. **[!UICONTROL 변경 내용 저장]**&#x200B;을 선택합니다.
+
+저장된 위젯 설정은 다음 배포 시 적용됩니다.
+
+## 배포 및 테스트 {#deploy-and-test}
+
+1. 핸들러 변경 사항을 커밋하고 푸시합니다. 위젯 작업의 경우 블록이 병합되고 위젯 페이지가 게시되는지 확인합니다.
 2. 스테이징에 [앱을 배포](/help/guides/deploy-your-app.md)합니다.
 3. [ChatGPT](/help/guides/test-in-chatgpt.md) 또는 [Cloud](/help/guides/test-in-claude.md)에서 앱을 테스트합니다.
 4. 작업과 일치하는 프롬프트 및 해당 작업을 호출하지 않는 관련되지 않은 프롬프트로 작업 선택을 확인합니다.

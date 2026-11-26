@@ -1,9 +1,9 @@
 ---
 title: 작업 및 위젯 필드
 description: Adobe LLM 앱의 작업 메타데이터, 매개 변수, 위젯, CSP 및 권한에 대한 필드 정의입니다.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 3%
 ---
 
@@ -125,7 +125,7 @@ ht-degree: 3%
 
 ## ChatGPT 확장 필드 {#chatgpt-extension-fields}
 
-이러한 옵션 설정은 ChatGPT 전용이며 Cloud 또는 기타 LLM 플랫폼을 구성하지 않습니다. 사용 가능 여부는 ChatGPT 클라이언트별로 다릅니다. 요구 사항 및 단계는 [ChatGPT 확장 구성](/help/guides/chatgpt-extensions.md)을 참조하십시오.
+이러한 선택적 설정은 OpenAI 확장 메타데이터를 사용합니다. 전역 진입점은 동일한 `openai/` 메타데이터 및 구성을 사용하여 [!DNL Claude]에서도 작동합니다. 이 호환성은 이 섹션의 다른 설정으로는 확장되지 않습니다. 사용 가능 여부는 호스트 및 클라이언트에 따라 다릅니다. 요구 사항 및 단계는 [ChatGPT 확장 구성](/help/guides/chatgpt-extensions.md)을 참조하십시오.
 
 ### 진입점 및 작업 아이콘
 
@@ -133,7 +133,7 @@ ht-degree: 3%
 
 | 필드 | 설명 |
 |---|---|
-| **사용자가 이 앱을 열 수 있는 위치** | 전역(탐색의 전체 화면), 스레드(대화 측 콘텐츠 탭) 및 파일(파일 확장자와 일치하는 사용자 지정 뷰어)에 대한 확인란입니다. 여러 유형을 선택할 수 있습니다. |
+| **사용자가 이 앱을 열 수 있는 위치** | 글로벌(ChatGPT 탐색 또는 클라우드 아티팩트에서 직접 열기), 스레드(ChatGPT 대화측 콘텐츠 탭) 및 파일(ChatGPT에서 파일 확장명을 일치시키기 위한 사용자 지정 뷰어)에 대한 확인란. 여러 유형을 선택할 수 있습니다. |
 | **아이콘 URL** | 해당 진입점에서 공유되는 선택적 작업 아이콘. HTTP(S) URL 또는 데이터 URI를 허용합니다. 공개 HTTPS 이미지 URL을 선호합니다. URL을 변경하거나 지우면 저장된 모든 아이콘 변형이 대체됩니다 |
 | **파일 확장명** | 하나 이상의 확장명(예: `.csv`)이 파일 진입점에 사용됩니다. 생략하면 편집기에서 선행 점이 추가됩니다 |
 

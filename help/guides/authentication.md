@@ -1,9 +1,9 @@
 ---
 title: 자체 ID 공급자로 최종 사용자 인증
 description: Adobe LLM 앱에 대한 최종 사용자 인증을 켜면 지원되는 LLM 플랫폼이 보호된 작업을 호출하기 전에 ID 공급자에 로그인합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '2150'
+source-wordcount: '2151'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ ht-degree: 0%
 
 **이 안내서:** ID 공급자를 연결하고 로그인이 필요한 작업을 선택하는 방법에 대해 알아봅니다. 핸들러에서 확인된 ID를 사용하고, 앱을 배포하고, 로그인 및 보호된 작업을 테스트합니다.
 
-인증 설정은 고급 작업입니다. 먼저 [인프라 설정](/help/guides/create-app.md), [작업 만들기](/help/guides/creating-actions.md) 및 [앱을 배포하세요](/help/guides/deploy-your-app.md).
+인증 설정은 고급 작업입니다. 먼저 [앱 만들기](/help/guides/create-app.md), [작업 만들기](/help/guides/creating-actions.md) 및 [앱 배포](/help/guides/deploy-your-app.md)를 완료합니다.
 
 ## 작동 방식
 
