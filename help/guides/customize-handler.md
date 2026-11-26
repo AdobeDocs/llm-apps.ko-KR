@@ -1,9 +1,9 @@
 ---
 title: 생성된 작업 핸들러 사용자 정의
 description: Adobe LLM Apps 핸들러 계약을 이해하고, 생성된 샘플 데이터를 대체하며, 핸들러 출력을 해당 위젯과 일치하도록 유지합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ ht-degree: 0%
 
 ## 생성된 핸들러 찾기
 
-[인프라 설정](/help/guides/create-app.md) 중에 연결된 처리기 저장소를 엽니다. [!DNL LLM Apps] 관리 인프라를 사용하는 경우 계속하기 전에 코드 액세스를 요청하십시오.
+[앱을 만들 때](/help/guides/create-app.md)에 연결된 처리기 리포지토리를 엽니다. 플레이그라운드 앱의 경우 먼저 [자신을 공동 작업자로 초대](/help/guides/create-app.md#playground-repository-access)합니다.
 
 ```text
 actions/

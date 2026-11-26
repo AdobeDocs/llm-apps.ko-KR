@@ -1,9 +1,9 @@
 ---
 title: 로컬 핸들러 개발 및 테스트
 description: Adobe LLM 앱에 대한 핸들러 프로젝트 구조, 로컬 서버 명령, MCP 테스트 및 단위 테스트.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ ht-degree: 0%
 - npm.
 - 연결된 처리기 저장소의 로컬 복제입니다.
 
-[!DNL LLM Apps] 관리 인프라의 경우 이 참조를 팔로우하기 전에 저장소 액세스를 요청하십시오. 로컬 핸들러 실행에는 Adobe 자격 증명이 필요하지 않지만 보호된 업스트림 서비스에는 여전히 인증된 자체 액세스가 필요합니다.
+플레이그라운드 앱의 경우 이 참조를 팔로우하기 전에 [자신을 공동 작업자로 초대](/help/guides/create-app.md#playground-repository-access)하십시오. 로컬 핸들러 실행에는 Adobe 자격 증명이 필요하지 않지만 보호된 업스트림 서비스에는 여전히 인증된 자체 액세스가 필요합니다.
 
 ## 프로젝트 구조
 

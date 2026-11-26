@@ -1,9 +1,9 @@
 ---
 title: Adobe LLM 앱 개요
 description: Adobe LLM 앱의 정의, 작동 방식 및 앱 빌드를 시작하는 방법에 대해 알아봅니다.
-source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '604'
+source-wordcount: '631'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 
 [!DNL Adobe LLM Apps]을(를) 사용하면 브랜드에서 [!DNL ChatGPT] 및 [!DNL Claude]과(와) 같은 지원되는 AI 지원 내에서 제품 검색, 가용성 확인 또는 서비스 예약과 같은 유용한 작업을 제공할 수 있습니다.
 
->[!VIDEO](https://video.tv.adobe.com/v/3504880/?captions=kor&learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/)에서 [!DNL LLM Apps]을(를) 열거나 [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps)&#x200B;(으)로 바로 이동할 수 있습니다.
 
@@ -47,7 +47,7 @@ LLM 플랫폼이 작업을 호출할 때 실행되는 서버측 함수입니다.
 
 ### 위젯 {#widgets-eds}
 
-카드, 회전 메뉴 또는 표와 같이 LLM의 회신과 함께 표시되는 시각적 응답입니다. 생성된 위젯은 [!DNL Edge Delivery Services]&#x200B;(EDS) 저장소의 블록입니다. [!DNL LLM Apps] 관리 인프라로 Adobe에서 저장소를 준비하고 호스팅합니다. 또는 자체 저장소를 연결합니다.
+카드, 회전 메뉴 또는 표와 같이 LLM의 회신과 함께 표시되는 시각적 응답입니다. 생성된 위젯은 [!DNL Edge Delivery Services]&#x200B;(EDS) 저장소의 블록입니다. 플레이그라운드 앱에서 Adobe은 저장소를 준비하고 호스팅합니다. 또는 자체 저장소를 연결합니다.
 
 ### MCP 서버
 
@@ -71,10 +71,10 @@ LLM 플랫폼이 작업을 호출할 때 실행되는 서버측 함수입니다.
 
 ## 시작하기 {#choose-your-journey}
 
-앱을 만들고 작업을 만드는 단계는 서로 다릅니다.
+다음 세 단계로 앱을 빌드합니다.
 
-1. [인프라 설정](/help/guides/create-app.md). [!DNL LLM Apps] 관리 인프라를 사용하여 빠른 설정을 수행하거나 [!DNL Cloud Manager]에 추가된 자체 저장소를 사용하십시오.
-2. [작업을 만듭니다](/help/guides/creating-actions.md). 플랫폼이 웹 사이트를 분석하고 작업을 생성하거나 직접 생성하도록 합니다.
+1. [앱을 만듭니다](/help/guides/create-app.md). **[!UICONTROL 플레이그라운드에서 시도]**&#x200B;를 선택하여 웹 사이트에서 준비된 앱을 만들거나 **[!UICONTROL LLM 앱 만들기]**&#x200B;를 선택하여 [!DNL Cloud Manager]에 추가된 고유한 저장소를 사용합니다.
+2. [작업을 만듭니다](/help/guides/creating-actions.md). 플레이그라운드 앱은 해당 작업을 자동으로 스테이징에 생성, 검토 및 배포합니다. 저장소가 있는 앱의 경우 플랫폼이 웹 사이트를 분석하고 작업을 생성하거나 직접 생성하도록 합니다.
 3. [앱 배포 및 테스트](/help/guides/deploy-your-app.md). 생성된 작업을 검토하고, 스테이지로 배포하고, 지원되는 LLM 플랫폼에서 테스트합니다.
 
 자동 생성은 샘플 비헤이비어의 시작점을 제공합니다. 고객이 앱을 사용할 수 있게 하기 전에 [처리기를 시스템에 연결](/help/guides/customize-handler.md)하고 [위젯을 사용자 지정](/help/guides/widgets.md)합니다.

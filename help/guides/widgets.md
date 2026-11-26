@@ -1,9 +1,9 @@
 ---
 title: 생성된 EDS 위젯 사용자 정의
 description: Adobe LLM 앱에서 자동으로 생성된 Edge Delivery Services 위젯을 이해하고 사용자 정의합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1163'
+source-wordcount: '1165'
 ht-degree: 0%
 ---
 
@@ -25,7 +25,7 @@ ht-degree: 0%
 
 ## 생성된 위젯 찾기
 
-[인프라 설정](/help/guides/create-app.md) 중에 연결된 EDS 저장소를 엽니다. [!DNL LLM Apps] 관리 인프라를 사용하는 경우 계속하기 전에 코드 액세스를 요청하십시오. 생성된 각 위젯은 EDS 블록입니다.
+[앱을 만들 때](/help/guides/create-app.md)에 연결된 EDS 저장소를 엽니다. 플레이그라운드 앱의 경우 먼저 [자신을 공동 작업자로 초대](/help/guides/create-app.md#playground-repository-access)합니다. 생성된 각 위젯은 EDS 블록입니다.
 
 ```text
 blocks/
