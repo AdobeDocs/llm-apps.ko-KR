@@ -1,10 +1,10 @@
 ---
 title: 앱 만들기
 description: 웹 사이트 또는 Cloud Manager에 추가된 자체 저장소를 사용하여 플레이그라운드에서 Adobe LLM 앱을 만듭니다.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
-ht-degree: 1%
+source-wordcount: '2451'
+ht-degree: 0%
 ---
 
 # 앱 만들기 {#create-first-app}
@@ -29,7 +29,6 @@ LLM 앱에는 작업 처리기와 위젯에 각각 하나씩 두 개의 저장�
 | 다음을 제공합니다. | 앱 이름, 웹 사이트 URL, AEM 프로그램 및 데이터 영역. | [!DNL Cloud Manager], 앱 이름 및 데이터 영역에 저장소 두 개가 추가되었습니다. |
 | 저장소 | Adobe이 [!DNL GitHub]에서 만들고 호스팅합니다. 공동 작업자를 초대하여 작업할 수 있습니다. | [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] 또는 [!DNL Azure DevOps]의 저장소입니다. |
 | 액션 | Adobe은 일반적으로 30~40분 내에 웹 사이트를 분석하고, 작업을 생성하고, 검토하고, 앱을 스테이지에 자동으로 배포합니다. | 앱 페이지에서 작업 생성을 시작하거나 직접 작업을 만든 다음 검토하고 배포합니다. |
-| 다음 단계 | 테스트 링크를 사용하여 [앱을 테스트](#use-the-playground)합니다. | [작업 만들기](/help/guides/creating-actions.md). |
 
 UI는 플레이그라운드를 샌드박스 환경으로 설명합니다. 프로덕션 웹 사이트, 애플리케이션 및 기존 구성은 변경되지 않습니다. 아직 플레이그라운드 앱을 고유한 저장소로 이동할 수 없습니다. [자신의 저장소로 이동](#move-to-your-own-repositories)을 참조하십시오.
 
@@ -106,7 +105,7 @@ Adobe은 [!DNL GitHub]에서 플레이그라운드 앱 저장소를 호스팅합
 
 - 앱이 속할 [!DNL Cloud Manager] 프로그램에 대한 액세스 권한.
 - 두 개의 저장소, 즉 작업 처리기와 위젯에 대한 저장소가 있습니다. git 호스트가 생성한 README만 포함된 저장소를 포함하여 빈 저장소는 문제가 없습니다.
-- 두 저장소 [이(가) 개인 저장소로 Cloud Manager에 추가됨](https://experienceleague.adobe.com/ko/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)&#x200B;(소유권이 확인됨) 및 상태 **준비**. [!DNL Cloud Manager]은(는) 쓸 수 있어야 합니다. 읽기 전용 액세스 토큰으로는 충분하지 않습니다.
+- 두 저장소 [이(가) 개인 저장소로 Cloud Manager에 추가됨](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)&#x200B;(소유권이 확인됨) 및 상태 **준비**. [!DNL Cloud Manager]은(는) 쓸 수 있어야 합니다. 읽기 전용 액세스 토큰으로는 충분하지 않습니다.
 
 직접 호스트하는 저장소만 나열됩니다. [!DNL Cloud Manager]에서 Adobe이 호스팅하는 저장소는 지원되지 않습니다.
 
@@ -158,7 +157,7 @@ Adobe은 [!DNL GitHub]에서 플레이그라운드 앱 저장소를 호스팅합
 
 [!DNL GitLab], [!DNL Bitbucket], [!DNL Azure DevOps] 또는 [!DNL GitHub Enterprise]에 있는 저장소의 경우 유효성 검사에서 [!DNL Cloud Manager]이(가) 리포지토리에 연결된 EDS 사이트를 찾습니다. 마법사가 **[!UICONTROL Edge Delivery Services 사이트]** 아래에 사이트를 표시합니다.
 
-![위젯 인프라 설정 — 위젯 리포지토리의 유효성을 검사했으며 Cloud Manager이 이 워크플로를 &#x200B;](/help/assets/guide-infrastructure/widget-repository.png)에 동기화하는 Edge Delivery Services 사이트
+![위젯 인프라 설정 — 위젯 리포지토리의 유효성을 검사했으며 Cloud Manager이 이 워크플로를 ](/help/assets/guide-infrastructure/widget-repository.png)에 동기화하는 Edge Delivery Services 사이트
 
 [!DNL Cloud Manager]은(는) 저장소의 코드를 해당 사이트에 동기화하므로 AEM 코드 동기화가 필요하지 않습니다. **[!UICONTROL 다음 단계]**&#x200B;를 선택합니다.
 
@@ -228,7 +227,7 @@ Adobe LLM 앱 [!DNL GitHub] 앱으로 이전에 만든 앱은 기존 리포지�
 
 ## 다음 단계
 
-- **플레이그라운드 앱:** [테스트 링크를 사용하여 &#x200B;](#use-the-playground)한 다음 [처리기를 사용자 지정](/help/guides/customize-handler.md) 및 [위젯](/help/guides/widgets.md)합니다.
+- **플레이그라운드 앱:** [테스트 링크를 사용하여 ](#use-the-playground)한 다음 [처리기를 사용자 지정](/help/guides/customize-handler.md) 및 [위젯](/help/guides/widgets.md)합니다.
 - **리포지토리가 있는 앱:** [작업 만들기](/help/guides/creating-actions.md)를 사용하여 웹 사이트를 분석하거나 직접 작업을 만듭니다.
 
 액션 메타데이터, 핸들러, 위젯 및 배포된 MCP 서버 간의 관계에 대해서는 [앱이 함께 연결되는 방법](/help/guides/app-architecture.md)을 참조하십시오.
