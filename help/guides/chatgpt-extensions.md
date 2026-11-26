@@ -1,9 +1,9 @@
 ---
 title: ChatGPT 확장 구성
-description: 요구 사항 및 문제 해결과 함께 ChatGPT 전용 진입점, 작업 아이콘, 표시 환경 설정 및 작성기 언급 을 구성합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+description: 요구 사항 및 문제 해결과 함께 Claude에서도 지원되는 글로벌 진입점을 포함하여 ChatGPT 확장을 구성합니다.
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1724'
+source-wordcount: '1891'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >LLM 앱은 모든 AEM Sites Cloud Service 고객이 자체 앱을 개발하고 관리할 수 있습니다. 계량이 시작되면 각 앱 호출은 고객의 AEM Sites 콘텐츠 요청에 계산됩니다. Adobe은 계량 시행 전 계량 요율과 시작 날짜를 발표합니다.
 
-**ChatGPT 전용 확장입니다.** [!DNL Claude] 또는 다른 LLM 플랫폼에서 기능을 구성하지 않습니다. 앱은 표준 작업 및 위젯을 통해 이러한 플랫폼에서 계속 작동할 수 있습니다.
+이러한 설정은 OpenAI 확장 메타데이터를 사용하며 **[!UICONTROL ChatGPT 확장]**&#x200B;에 구성되어 있습니다. **전역 진입점도 같은 `openai/` 메타데이터를 사용하여[!DNL Claude]**&#x200B;에서 작동하므로 별도의 구성이 필요하지 않습니다. 이 호환성은 스레드 또는 파일 진입점, 표시 환경 설정, 작성기 언급 또는 이 안내서의 추가 ChatGPT 위젯 기능이 아닌 전역 진입점에만 적용됩니다.
 
 **[!UICONTROL ChatGPT 확장 기능]**&#x200B;을 사용하면 사용자가 앱을 직접 열거나 대화 옆에 보관하거나 지원되는 파일을 보거나 메시지를 작성하는 동안 항목을 찾을 수 있습니다.
 
@@ -28,11 +28,7 @@ ht-degree: 0%
 - 기존 LLM 앱, 작업 편집 권한 및 작업에 대한 작업 작업입니다.
 - 직접 열기 또는 파일 보기를 위한 게시된 위젯입니다. 텍스트 전용 작업에서는 설명 검색을 제공할 수 있지만 진입점은 제공할 수 없습니다.
 - `@adobe/llm-apps-runtime` 1.3.0 및 위젯 기능의 경우 `@adobe/llmapps-sdk` 0.2.1 이상 지원 버전. 필요한 경우 앱 관리자에게 문의하여 두 버전을 확인하고 제공된 위젯 스크립트를 업데이트하십시오.
-- 연결된 앱 및 선택한 확장을 지원하는 클라이언트입니다.
-
->[!IMPORTANT]
->
->이용 가능 여부는 클라이언트마다 다릅니다. 파일 진입점은 **데스크톱 전용**&#x200B;입니다. 작성기 언급 시 **데스크톱 또는 작업 브라우저**&#x200B;가 필요합니다. OpenAI의 웹 지원 열은 클래식 [!DNL ChatGPT]을(를) 제외합니다. 테스트하기 전에 [플랫폼 지원](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support)을 확인하세요.
+- 연결된 앱 및 호환 클라이언트. [!DNL ChatGPT]의 경우 [플랫폼 지원](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support)을 확인하세요.
 
 >[!IMPORTANT]
 >
@@ -46,7 +42,7 @@ ht-degree: 0%
 
 탭은 작업을 생성하는 동안에도 사용할 수 있습니다. 이 안내서에서는 검토된 기존 작업을 사용합니다.
 
-편집한 후 **[!UICONTROL 변경 내용 저장]**&#x200B;을 선택합니다. 구성을 게시하려면 [앱 배포](/help/guides/deploy-your-app.md) 및 [ChatGPT 연결 새로 고침](/help/guides/test-in-chatgpt.md#refresh-after-app-changes)을 따르십시오.
+편집한 후 **[!UICONTROL 변경 내용 저장]**&#x200B;을 선택합니다. 구성을 게시하려면 [앱 배포](/help/guides/deploy-your-app.md)를 수행한 다음 [ChatGPT 연결을 새로 고치거나](/help/guides/test-in-chatgpt.md#refresh-after-app-changes)커넥터 테스트 지침을 따르거나[커넥터 테스트 지침을 따릅니다](/help/guides/test-in-claude.md).
 
 ## 사람들이 앱을 여는 위치 선택 {#configure-entrypoints}
 
@@ -61,7 +57,7 @@ ht-degree: 0%
 
    | 유형 | 결과 |
    |---|---|
-   | **[!UICONTROL 전역]** | 탐색에서 카탈로그 전체 화면 열기 |
+   | **[!UICONTROL 전역]** | ChatGPT 탐색 또는 클라우드 아티팩트에서 직접 카탈로그를 엽니다. |
    | **[!UICONTROL 스레드]** | 대화 옆에 탭으로 카탈로그를 엽니다. |
    | **[!UICONTROL 파일]** | 사용자 지정 뷰어에서 일치하는 파일 열기 |
 
@@ -72,13 +68,13 @@ ht-degree: 0%
 
 ![ChatGPT 확장 프로그램 - 홈 작업에 대해 선택한 전역 및 스레드(파일 선택 해제 및 공유 선택적 아이콘 URL 포함)](/help/assets/guide-chatgpt-extensions/global-thread-entrypoints.png)
 
-**예상 결과:** 탐색에서 전역 또는 스레드의 대화 측 탭으로 카탈로그를 엽니다.
+**예상 결과:** [!DNL ChatGPT] 또는 [!DNL Claude]에서 Global에 대해 직접 카탈로그를 열거나 [!DNL ChatGPT]에서 스레드에 대한 대화 쪽 탭으로 카탈로그를 여십시오.
 
 ### 탐색 또는 대화에서 열기 {#test-global-thread}
 
 다음 사용자 제공 스크린샷은 카탈로그 예제가 아닌 **Home** 대시보드를 보여 줍니다. 탐색 및 메뉴 위치는 클라이언트마다 다를 수 있습니다.
 
-**전역**&#x200B;의 경우 탐색 메뉴를 열고 앱의 진입점을 선택하십시오. 이 예제에서 진입점은 **Home**&#x200B;입니다.
+**[!DNL ChatGPT]**&#x200B;에서 **전역**&#x200B;에 대해 탐색 메뉴를 열고 앱의 진입점을 선택합니다. 이 예제에서 진입점은 **Home**&#x200B;입니다.
 
 ![탐색 메뉴가 열려 있고 [홈]이 전역 진입점으로 강조 표시된 전체 ChatGPT 창](/help/assets/guide-chatgpt-extensions/global-entrypoint-menu.png)
 
@@ -90,7 +86,27 @@ ht-degree: 0%
 
 ![사이드바가 있는 전체 ChatGPT 창, 흐릿한 대화 및 그 옆에 있는 홈 대시보드](/help/assets/guide-chatgpt-extensions/thread-entrypoint-open.png)
 
+>[!IMPORTANT]
+>
+>[!DNL Claude]은(는) 동일한 `openai/` 메타데이터를 사용하여 **전역 진입점**&#x200B;도 지원합니다. 별도의 구성은 필요하지 않습니다.
+
+[새로운 Claude 경험](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)을(를) 가진 **Claude Pro, Max, Ultra, Team 또는 Enterprise**&#x200B;이 필요합니다. 무료로 사용할 수 없습니다.
+
+**[!DNL Claude]**&#x200B;에서 전역 진입점을 열려면 다음을 수행하십시오.
+
+1. [앱을 클라우드에 연결](/help/guides/test-in-claude.md#add-the-custom-connector).
+1. 사이드바에서 **[!UICONTROL 아티팩트]**&#x200B;를 선택하십시오. **[!UICONTROL 새로 만들기]**&#x200B;에서 앱의 진입점을 선택합니다. 필요한 경우 행을 스크롤합니다.
+1. 또는 사이드바에서 **[!UICONTROL 아티팩트]** 옆의 **+**&#x200B;을(를) 선택하고 메뉴에서 진입점을 선택합니다. 이 예제에서는 연결된 앱 **테스트 LM 앱**&#x200B;에서 **홈**&#x200B;을(를) 선택합니다.
+
+![연결된 테스트 llm 앱 커넥터에 대한 홈 글로벌 진입점을 보여 주는 클라우드 아티팩트 메뉴](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
+
+**예상 결과:** 홈 위젯이 프롬프트 또는 입력 매개 변수 없이 [!DNL Claude]에서 바로 열립니다.
+
+![호스트 클라우드 및 전체 화면 표시 모드로 전역 진입점에서 열린 홈 대시보드를 표시하는 클라우드](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-open.png)
+
 ### 앱에서 지원되는 파일을 엽니다. {#file-entrypoint}
+
+파일 진입점을 사용하려면 [!DNL ChatGPT] 데스크톱이 필요합니다.
 
 준비된 CSV 카탈로그 뷰어:
 
@@ -121,6 +137,8 @@ ht-degree: 0%
 ## 사람들이 작성기에서 리소스를 찾도록 허용 {#composer-mentions}
 
 작성기 언급을 사용하면 메시지를 작성하는 동안 카탈로그 항목을 검색하고 선택할 수 있습니다. 선택 가능한 검색 결과를 이미 반환하는 작업을 사용합니다.
+
+클래식 [!DNL ChatGPT] 웹이 아닌 [!DNL ChatGPT] 데스크톱 또는 작업 브라우저를 사용합니다.
 
 1. 검색 작업을 열고 **[!UICONTROL 작업 세부 정보]**&#x200B;를 선택합니다.
 1. 다른 필수 입력 없이 빈 텍스트를 허용하는 `query`(이)라는 **String** 입력을 확인합니다.
@@ -166,7 +184,7 @@ SDK은 또한 ChatGPT별 딥링크, 확장된 선택 컨텍스트, 편집 가능
 
 | 표시되는 항목 | 할 일 |
 |---|---|
-| 기능 또는 컨트롤이 없습니다. | [클라이언트 지원](#before-you-begin)을 확인하세요. 진입점의 경우 위젯이 구성되어 있는지 확인합니다. 이러한 확장 기능은 클라우드 또는 다른 호스트에는 적용되지 않습니다 |
+| 기능 또는 컨트롤이 없습니다. | [클라이언트 지원](#before-you-begin)을 확인하세요. 진입점의 경우 위젯이 구성되어 있는지 확인합니다. 클라우드 호환성은 글로벌 진입점에만 적용됩니다. 앱을 연결하고 아티팩트를 살펴보십시오. |
 | 호환되지 않는 필수 입력인 보고서 저장 | 글로벌/스레드 공급 입력 없음, 파일 공급 `file` 및 언급 공급 `query`. 관리자에게 불일치를 해결하도록 요청하십시오. 작업에 필요한 입력을 제거하지 마십시오. |
 | 파일 설정 또는 보기 실패 | 지원되는 확장을 추가하고 개체 `file` 입력을 확인하고 호환되는 데스크톱 클라이언트를 사용하십시오. 위젯은 해당 파일 형식을 구현해야 합니다 |
 | 파일 저장 실패 | 편집 지원 및 쓰기 권한을 확인합니다. 새로운 콘텐츠를 덮어쓰는 대신 충돌을 조정. 크기를 초과한 콘텐츠 감소 |

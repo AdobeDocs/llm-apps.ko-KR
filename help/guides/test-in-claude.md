@@ -1,9 +1,9 @@
 ---
 title: LLM 앱을 클라우드 커넥터로 테스트
 description: Adobe LLM 앱 MCP 서버 URL에서 클라우드 커넥터를 만들고 대화에서 테스트합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '690'
+source-wordcount: '754'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,9 @@ ht-degree: 0%
 
 ## 플랜 요구 사항
 
-원격 MCP를 사용하는 맞춤형 커넥터는 무료, Pro, Max, 팀 및 엔터프라이즈 플랜에 사용할 수 있습니다. 무료 계정은 하나의 사용자 정의 커넥터를 지원합니다. Team 및 Enterprise에서 권한이 있는 소유자는 구성원들이 조직에 연결하기 전에 해당 조직에 대한 커넥터를 추가합니다. Enterprise 사용자 정의 역할도 해당 권한을 부여할 수 있습니다.
+원격 MCP를 사용하는 맞춤형 커넥터는 무료, Pro, Max, Ultra, Team 및 Enterprise 플랜에 사용할 수 있습니다. 무료 계정은 하나의 사용자 정의 커넥터를 지원합니다. Team 및 Enterprise에서 권한이 있는 소유자는 구성원들이 조직에 연결하기 전에 해당 조직에 대한 커넥터를 추가합니다. Enterprise 사용자 정의 역할도 해당 권한을 부여할 수 있습니다.
+
+**글로벌 진입점**&#x200B;에는 [새로운 클라우드 경험](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)을 가진 **Pro, Max, Ultra, Team 또는 Enterprise}이 필요합니다. 무료로 사용할 수 없습니다.**
 
 계획 및 조직 제어에 대해서는 [클라우드의 현재 사용자 지정 커넥터 지침](https://claude.com/docs/connectors/custom/add-unlisted)을 참조하십시오. 원격 MCP 엔드포인트는 로컬 브라우저뿐만 아니라 클라우드 인프라에서 접근 가능해야 합니다.
 
@@ -71,6 +73,8 @@ ht-degree: 0%
 - 위젯 컨트롤은 예상대로 작동합니다.
 
 혼합 인증의 경우 먼저 로그인하지 않고 공개 작업을 호출합니다. 그런 다음 보호된 작업을 호출하고 로그인 프롬프트를 완료한 다음 나중에 동일한 요청이 성공하는지 확인하십시오. 누락된 권한과 잘못된 입력도 테스트합니다.
+
+**[!UICONTROL ChatGPT 확장 기능]**&#x200B;에서 **전역** 진입점을 구성한 경우 앱을 연결한 후 **[!UICONTROL 아티팩트]**&#x200B;에서 직접 열기도 테스트하십시오. Claude는 전역 진입점에 대해서만 동일한 `openai/` 메타데이터를 인식합니다. [진입점 구성 및 테스트](/help/guides/chatgpt-extensions.md#test-global-thread)를 참조하세요.
 
 앱을 변경한 후, 영향을 받는 테스트를 다시 배포하고 반복합니다. 커넥터의 저장된 인증 설정을 변경해야 하는 경우 [!DNL Claude]에서 커넥터를 제거하고 다시 추가해야 할 수 있습니다.
 
