@@ -15,7 +15,7 @@ ht-degree: 1%
 
 **이 가이드에서:** [!DNL LLM Apps]이(가) 수행하는 작업, 앱 이면의 주요 개념 및 첫 번째 앱 빌드를 시작하는 방법에 대해 알아봅니다.
 
->[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504880/?captions=kor&learn=on&enablevpops)
 
 [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/)에서 [!DNL LLM Apps]을(를) 열거나 [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps)&#x200B;(으)로 바로 이동할 수 있습니다.
 
