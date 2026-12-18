@@ -1,10 +1,10 @@
 ---
 title: 작업 및 위젯 필드
 description: Adobe LLM 앱의 작업 메타데이터, 매개 변수, 위젯, CSP 및 권한에 대한 필드 정의입니다.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1197'
-ht-degree: 3%
+source-wordcount: '1207'
+ht-degree: 2%
 ---
 
 # 작업 및 위젯 필드 {#action-widget-configuration}
@@ -125,7 +125,7 @@ ht-degree: 3%
 
 ## ChatGPT 확장 필드 {#chatgpt-extension-fields}
 
-이러한 선택적 설정은 OpenAI 확장 메타데이터를 사용합니다. 전역 진입점은 동일한 `openai/` 메타데이터 및 구성을 사용하여 [!DNL Claude]에서도 작동합니다. 이 호환성은 이 섹션의 다른 설정으로는 확장되지 않습니다. 사용 가능 여부는 호스트 및 클라이언트에 따라 다릅니다. 요구 사항 및 단계는 [ChatGPT 확장 구성](/help/guides/chatgpt-extensions.md)을 참조하십시오.
+이러한 선택적 설정은 OpenAI 확장 메타데이터를 사용합니다. 전역 진입점은 [!DNL Claude]에서도 동일한 `openai/` 메타데이터와 구성을 사용하여 작동하며 **초기 표시**&#x200B;도 [!DNL Claude] 표시 기본 설정을 설정합니다. 이 섹션의 다른 설정은 [!DNL ChatGPT]에만 적용됩니다. 사용 가능 여부는 호스트 및 클라이언트에 따라 다릅니다. 요구 사항 및 단계는 [ChatGPT 확장 구성](/help/guides/chatgpt-extensions.md)을 참조하십시오.
 
 ### 진입점 및 작업 아이콘
 
@@ -145,9 +145,8 @@ ht-degree: 3%
 
 | 필드 | 선택 사항 및 기본 동작 |
 |---|---|
-| **모델에 의해 시작될 때 표시** | `inline`, `fullscreen` 또는 **환경 설정 없음** |
 | **지원되는 리소스 표시 모드** | **인라인**, **전체 화면** 또는 둘 다. 두 옵션을 모두 선택하면 호스트 기본값이 적용됩니다. |
-| **초기 리소스 표시** | **호스트 기본값**, **인라인** 또는 **전체 화면**. 지원되는 모드를 선택하면 초기 모드가 포함되어야 합니다 |
+| **초기 표시** | **호스트 기본값**, **인라인** 또는 **전체 화면**. 모델에 의한 시작을 포함하여 [!DNL ChatGPT]과(와) [!DNL Claude]에 적용됩니다. 여기서 **Fullscreen**&#x200B;은(는) 사이드 패널을 요청합니다. 지원되는 모드를 선택하면 초기 모드가 포함되어야 합니다 |
 
 ### 작성기 언급
 

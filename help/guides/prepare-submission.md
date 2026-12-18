@@ -1,9 +1,9 @@
 ---
 title: ChatGPT 제출을 위한 앱 준비
 description: Adobe LLM 앱을 사용하여 앱에 대한 제출 패키지, 준비 보고서 및 테스트 녹화본을 준비한 다음 OpenAI 포털에서 앱을 제출합니다.
-source-git-commit: faa25ef012ea10a592fcc79460aa5ca7ad537cf8
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1453'
+source-wordcount: '1488'
 ht-degree: 0%
 ---
 
@@ -23,6 +23,7 @@ ht-degree: 0%
 
 ## 시작하기에 앞서
 
+- 앱을 변경할 수 있는지 확인합니다. 제출 세부 정보를 저장하고 패키지를 준비하면 앱이 변경되므로 읽기 전용 앱을 준비할 수 없습니다. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#own-repositories)을 참조하세요.
 - [앱을 **프로덕션**&#x200B;에 배포](/help/guides/deploy-your-app.md)합니다. [!DNL LLM Apps]이(가) 테스트 요청을 앱의 프로덕션 버전에 보냅니다.
 - 게시할 작업을 검토하고 활성화했는지 확인하십시오.
 - 게시자 이름, 지원 페이지, 개인정보 처리방침 및 서비스 약관의 URL을 준비하십시오.

@@ -1,9 +1,9 @@
 ---
 title: 앱 변수 및 암호 구성
 description: Adobe LLM 앱 앱에 환경별 변수를 추가하고, 작업 핸들러에서 읽고, 배포하고, 일반적인 문제를 해결합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1184'
+source-wordcount: '1216'
 ht-degree: 1%
 ---
 
@@ -27,6 +27,7 @@ ht-degree: 1%
 
 다음이 필요합니다.
 
+- **앱을 변경할 수 있는 권한입니다.** 자체 저장소가 있는 앱의 경우 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되면 변수를 추가, 업데이트 또는 삭제할 수 없습니다. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#read-only)을 참조하세요.
 - 변수를 읽어야 하는 처리기를 업데이트하려면 **앱의 처리기 저장소에 액세스**&#x200B;하십시오.
 - 해당 저장소의 **`@adobe/llm-apps-runtime`1.1.0 이상** 아래 도우미를 사용하기 전에 버전을 확인하십시오.
 

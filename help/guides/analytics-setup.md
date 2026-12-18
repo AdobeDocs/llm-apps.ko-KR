@@ -1,10 +1,10 @@
 ---
 title: Adobe Analytics 및 Customer Journey Analytics 설정
 description: Adobe LLM 앱 이벤트를 Adobe Experience Platform 데이터 스트림을 통해 고유한 Adobe Analytics 보고서 세트 및 Customer Journey Analytics 데이터 보기에 전달합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2976'
-ht-degree: 2%
+source-wordcount: '3006'
+ht-degree: 3%
 ---
 
 # Adobe Analytics 및 Customer Journey Analytics 설정 {#analytics-setup}
@@ -45,6 +45,7 @@ ht-degree: 2%
 
 - **지원되는 런타임과 SDK.** 처리기 리포지토리는 `@adobe/llm-apps-runtime` 1.2.0 이상을 사용해야 합니다. EDS 위젯의 경우 LLM 앱 SDK 0.1.13 이상을 사용합니다. Analytics를 사용하기 전에 이전 앱을 최신 런타임 및 SDK으로 업데이트하려면 [기존 앱을 업그레이드](/help/guides/upgrade-existing-app.md)하십시오. 이러한 요구 사항을 충족하는 앱은 업그레이드할 필요가 없습니다.
 - **에이전트 필드 그룹** 조직 정보 및 대화 이벤트 필드 그룹에 대해 조직이 활성화되어야 합니다. 스키마에 필드 그룹을 추가할 때 이러한 필드 그룹이 표시되지 않으면 Adobe 계정 팀에 문의하십시오. [대화 인사이트 구현](https://experienceleague.adobe.com/ko/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets)을 참조하세요. 작업 호출은 [!DNL Experience Platform]의 Beta에 있는 에이전트 정보의 `agenticExperience.tools` 필드에 기록됩니다.
+- **앱을 변경할 수 있는 권한입니다.** 자체 저장소가 있는 앱의 경우 Analytics 설정을 저장하고 배포하면 앱이 변경됩니다. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#own-repositories)을 참조하세요.
 - 샌드박스에서 id 네임스페이스, 스키마, 데이터 세트 및 데이터 스트림을 만들 수 있는 **[!DNL Experience Platform]권한**.
 - **보고서 세트 및 처리 규칙을 관리할 수 있는 [!DNL Adobe Analytics]:** 권한입니다. 제품 관리자는 기본적으로 둘 다 있습니다.
 - **[!DNL Customer Journey Analytics]의 경우:** 제품 관리자가 연결 및 데이터 보기를 만들 수 있습니다.

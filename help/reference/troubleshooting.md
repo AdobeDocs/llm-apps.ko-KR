@@ -1,9 +1,9 @@
 ---
 title: Adobe LLM 앱 문제 해결
 description: 일반적인 인프라, 작업 생성, 핸들러, 위젯, 배포, 인증 및 LLM 플랫폼 연결 문제를 해결합니다.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1674'
+source-wordcount: '1847'
 ht-degree: 0%
 ---
 
@@ -20,10 +20,14 @@ ht-degree: 0%
 | 증상 | 해결 방법 |
 |---------|-------------|
 | 플레이그라운드 앱 설정 실패 | **[!UICONTROL 설치가 완료되지 않았습니다]**&#x200B;에서 오류를 읽은 다음 **[!UICONTROL 다시 시도]**&#x200B;를 선택하십시오. 페이지에서 진행률을 확인할 수 없으면 **[!UICONTROL 다시 확인]**&#x200B;을 선택합니다. 백그라운드에서 설치를 계속합니다. **[!UICONTROL 앱을 스테이지에 배포하지 않았습니다]**&#x200B;이 나타나면 작업을 검토하고 직접 앱을 배포하세요. [플레이그라운드 앱 만들기](/help/guides/create-app.md#playground-setup)를 참조하십시오. |
-| **[!UICONTROL 웹 사이트 확인]**&#x200B;이 웹 사이트에 연결할 수 없습니다. | 주소가 로그인하지 않고 로드되는 공개 HTTPS 웹 사이트인지 확인한 다음 다시 확인합니다. 이 확인란은 작업 생성과 동일한 방식으로 사이트를 엽니다. [플레이그라운드 앱 만들기](/help/guides/create-app.md#playground)를 참조하십시오. |
 | 사용 가능한 AEM 프로그램 없음 | 관리자에게 프로그램 액세스 권한을 요청하십시오. 로드하지 못한 경우 **프로그램 로드 다시 시도**&#x200B;를 선택하십시오. |
+| 적격한 AEM 환경이 없거나 선택한 환경에서 만들 수 없습니다. | 해당 환경의 작성자 또는 게시를 위해 AEM 관리자 프로필의 **사용자** 아래에 개발자 역할, 활성 App Builder 액세스 및 멤버십이 필요합니다. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#own-repositories)을 참조하세요. |
+| 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되거나 해당 단추를 사용할 수 없습니다. | **[!UICONTROL 읽기 전용]**&#x200B;을(를) 선택하여 누락된 액세스 권한을 확인한 다음 관리자에게 문의하십시오. **[!UICONTROL 액세스 권한을 확인할 수 없는 경우]** 대신, 페이지를 새로 고칩니다. [읽기 전용 앱](/help/guides/permissions.md#read-only) 보기 |
+| 변경 또는 배포가 권한 오류와 함께 실패합니다 | 자체 저장소가 있는 앱을 변경할 때마다 동일한 액세스가 필요합니다. 페이지를 다시 로드합니다. 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되는 경우 이를 선택하여 누락된 액세스 권한을 확인한 다음 관리자에게 문의하십시오. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#own-repositories)을 참조하세요. |
+| **[!UICONTROL 이 앱을 AEM 환경에 연결]**&#x200B;이 표시됩니다. | 앱이 환경에 연결되기 전에 만들어졌으므로 아무도 편집할 수 없습니다. 앱에 환경 및 프로그램이 없는 경우 해당 프로그램을 선택한 다음 **[!UICONTROL 앱 연결]**&#x200B;을 선택합니다. [기존 앱 연결](/help/guides/permissions.md#link-existing-app)을 참조하세요. |
+| 저장소 유효성 검사에서는 개발자 역할 또는 AEM 관리자 액세스 권한을 요청합니다 | 관리자에게 나열된 액세스 권한을 요청한 다음 **저장소 유효성 검사**&#x200B;를 다시 선택하십시오. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#own-repositories)을 참조하세요. |
 | 새 저장소가 표시되지 않음 | 저장소를 Cloud Manager 프로그램에 개인 저장소로 추가하고 **준비** 상태가 될 때까지 기다린 다음 저장소 목록을 다시 엽니다. Cloud Manager에서 Adobe이 호스팅하는 저장소는 지원되지 않습니다 |
-| 연결된 Edge Delivery Services 사이트 없음 | GitHub에 없는 위젯 리포지토리는 Bring Your Own Git을 사용하여 Cloud Manager의 EDS 사이트에 연결해야 합니다. 연결한 다음 **저장소 유효성 검사**&#x200B;를 다시 선택하십시오. [Git 가져오기](https://www.aem.live/developer/byo-git) 참조 |
+| 연결된 Edge Delivery Services 사이트가 없음 | GitHub에 없는 위젯 리포지토리는 Bring Your Own Git을 사용하여 Cloud Manager의 EDS 사이트에 연결해야 합니다. 연결한 다음 **저장소 유효성 검사**&#x200B;를 다시 선택하십시오. [Git 가져오기](https://www.aem.live/developer/byo-git) 참조 |
 | 작업 또는 위젯 저장소 유효성 검사 실패 | 호환되는 기존 프로젝트 또는 빈 저장소를 사용합니다. 작업 및 위젯에 별도의 저장소를 사용한 다음 **저장소 유효성 검사**&#x200B;를 다시 선택합니다. |
 | AEM 사이트 설정 또는 액세스 유효성 검사 실패(GitHub 위젯 저장소) | [AEM 사이트 액세스 설정](/help/guides/create-app.md#aem-site-access)을 따르십시오. 새 코드 동기화 설치에 대해 확인 페이지 마법사를 완료합니다. 기존 사이트의 경우 설치를 유지하고 사이트 관리자에게 AEM 사용자 관리를 통해 Adobe 계정 `admin` 액세스 권한을 부여하도록 요청하십시오. 코드 동기화가 위젯 리포지토리를 포함하는지 확인한 다음 **AEM 설정 유효성 검사**&#x200B;를 선택합니다. |
 | DA 쓰기 액세스 권한 필요 | DA 조직 관리자에게 LLM 앱에 사용된 Adobe 계정에 사이트의 모든 콘텐츠에 대한 쓰기 액세스 권한을 부여하도록 요청하십시오. [DA 쓰기 액세스 권한 부여](/help/guides/create-app.md#da-write-access)에 따라 해당 계정으로 로그인한 다음 **AEM 설정 유효성 검사**&#x200B;를 선택합니다. AEM 사이트 역할이 DA 권한을 부여하지 않음 |
@@ -47,7 +51,7 @@ ht-degree: 0%
 |---------|-------------|
 | 위젯이 렌더링되지 않음 | 스크립트 URL, 위젯 URL, HTTPS, EDS 게시, CSP 도메인 및 CORS 헤더를 확인합니다 |
 | 위젯은 렌더링되지만 데이터가 표시되지 않음 | MCP 검사기를 사용하여 핸들러를 호출하고 해당 `structuredContent` 모양을 `bridge.toolResult`에서 읽은 필드와 비교합니다. |
-| 위젯은 직접 미리 보기에서 작동하지만 ChatGPT에서는 작동하지 않음 | 직접 미리 보기는 샘플 데이터를 사용할 수 있습니다. 배포된 핸들러 결과를 테스트하고 CORS 및 CSP에서 EDS 원본을 허용하는지 확인합니다. |
+| 위젯은 직접 미리 보기에서 작동하지만 LLM 플랫폼에서는 작동하지 않습니다 | 직접 미리 보기는 샘플 데이터를 사용할 수 있습니다. 배포된 핸들러 결과를 테스트하고 CORS 및 CSP에서 EDS 원본을 허용하는지 확인합니다. |
 | 브라우저 요청이 차단됨 | 필요한 원본만 올바른 CSP 필드에 추가하고 다시 배포합니다. |
 | HTTP 헤더 편집기에서 구성을 저장할 수 없음 | [AEM 구성 서비스](https://aem.live/docs/config-service-setup)를 사용하거나 EDS 관리자에게 사이트 헤더 구성을 초기화하도록 요청하십시오 |
 

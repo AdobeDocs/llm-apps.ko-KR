@@ -1,9 +1,9 @@
 ---
 title: 자체 ID 공급자로 최종 사용자 인증
 description: Adobe LLM 앱에 대한 최종 사용자 인증을 켜면 지원되는 LLM 플랫폼이 보호된 작업을 호출하기 전에 ID 공급자에 로그인합니다.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2151'
+source-wordcount: '2161'
 ht-degree: 0%
 ---
 
@@ -54,6 +54,7 @@ ht-degree: 0%
 - 비대칭 알고리즘으로 서명된 **JWT** 액세스 토큰을 발급하는 OAuth 2.1 또는 OpenID Connect ID 공급자입니다. 불투명 토큰 및 HMAC 서명 토큰은 지원되지 않습니다. [토큰 요구 사항](/help/reference/authentication-reference.md#token-requirements)을 참조하세요.
 - API 및 클라이언트를 등록하기 위해 해당 ID 공급자에 대한 관리자 액세스 권한.
 - 앱이 구성 중인 환경에 한 번 이상 배포되었습니다. 배포된 MCP 서버 URL은 토큰의 범위가 지정되어야 하는 값입니다.
+- 리포지토리가 있는 앱의 경우 [앱을 변경할 수 있는 권한](/help/guides/permissions.md#own-repositories)을(를) 사용합니다. 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되면 [읽기 전용 앱](/help/guides/permissions.md#read-only)을 참조하세요.
 
 ## 리소스 식별자 복사
 
@@ -135,7 +136,7 @@ ht-degree: 0%
 
 >[!NOTE]
 >
->현재 런타임에서는 버전 1.1.5에 대해 검증된 이러한 혼합 인증 동작을 지원합니다. 배포된 이전 앱은 런타임 업데이트 및 재배포가 필요할 수 있습니다. 일부 UI 빌드에는 여전히 Cloud가 전체 커넥터에 대한 인증을 요구한다는 이전 경고가 표시됩니다. 배포된 런타임을 확인하고 경고에 의존하지 않고 Claude의 현재 **[!UICONTROL 필요할 때 로그인]** 옵션을 사용하십시오.
+>현재 런타임에서는 버전 1.1.5에 대해 검증된 이러한 혼합 인증 동작을 지원합니다. 배포된 이전 앱은 런타임 업데이트 및 재배포가 필요할 수 있습니다. 배포된 런타임을 확인하고 필요한 경우 클라우드의 현재 **[!UICONTROL 로그인]** 옵션을 사용하십시오.
 
 ## 변경 사항 배포
 
@@ -210,7 +211,7 @@ ID 서버측을 유지합니다. 위젯에 필요한 데이터만 `structuredCon
 
 ### [!DNL ChatGPT]
 
-**[!UICONTROL 새 플러그 인]** 대화 상자에서 앱의 작업을 구성한 방식과 일치하도록 **[!UICONTROL 인증]**&#x200B;을 설정하십시오.
+[chatgpt.com/plugins](https://chatgpt.com/plugins)에서 **[!UICONTROL 추가]**&#x200B;를 선택한 다음 **[!UICONTROL 사용자 지정 MCP 서버 추가]**&#x200B;를 선택하십시오. 앱의 작업을 구성한 방식과 일치하는 인증 방법을 선택합니다.
 
 | 앱의 작업 | 선택 |
 |--------------------|--------|
