@@ -1,15 +1,19 @@
 ---
 title: Adobe LLM 앱 개요
 description: Adobe LLM 앱의 정의, 작동 방식 및 앱 빌드를 시작하는 방법에 대해 알아봅니다.
-source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
+source-git-commit: fbc1bfee7703e26ab739e08d214846d562bee95d
 workflow-type: tm+mt
-source-wordcount: '676'
+source-wordcount: '693'
 ht-degree: 1%
 ---
 
 # Adobe LLM 앱 - 개요 {#adobe-llm-apps-an-overview}
 
 ## [!DNL Adobe LLM Apps]이란?
+
+>[!NOTE]
+>
+>Adobe LLM 앱은 모든 AEM as a Cloud Service 및 AEM 6.5 AMS 고객이 사용할 수 있습니다.
 
 [!DNL Adobe LLM Apps]을(를) 사용하면 브랜드에서 [!DNL ChatGPT] 및 [!DNL Claude]과(와) 같은 지원되는 AI 지원 내에서 제품 검색, 가용성 확인 또는 서비스 예약과 같은 유용한 작업을 제공할 수 있습니다.
 
