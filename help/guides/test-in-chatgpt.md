@@ -1,9 +1,9 @@
 ---
 title: LLM 앱을 ChatGPT 플러그인으로 테스트
 description: Adobe LLM 앱 MCP 서버 URL에서 ChatGPT 플러그인을 만들고 대화에서 테스트합니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '641'
+source-wordcount: '642'
 ht-degree: 0%
 ---
 
@@ -36,7 +36,7 @@ ht-degree: 0%
 ## 플러그인 만들기
 
 1. [chatgpt.com/plugins](https://chatgpt.com/plugins)을(를) 엽니다.
-2. **+**&#x200B;을(를) 선택한 다음 **[!UICONTROL 사용자 지정 MCP 서버 추가]**&#x200B;를 선택합니다.
+2. **[!UICONTROL 추가]**&#x200B;를 선택한 다음 **[!UICONTROL 사용자 지정 MCP 서버 추가]**&#x200B;를 선택합니다.
 3. 연결을 구성합니다.
    - **[!UICONTROL 이름]** — 플러그 인 이름입니다.
    - **[!UICONTROL 설명]** — 선택 사항입니다.

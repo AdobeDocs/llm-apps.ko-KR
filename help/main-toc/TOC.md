@@ -2,9 +2,9 @@
 user-guide-title: LLM 앱 안내서
 breadcrumb-title: LLM 앱
 user-guide-description: Adobe LLM 앱이 포함된 ChatGPT와 같은 지원되는 LLM 플랫폼을 사용하여 대화형 경험을 구축, 사용자 지정, 배포 및 테스트합니다.
-source-git-commit: b4e08d4085d8e5473f6a594ca8e49f4ec9e2f2a9
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '137'
+source-wordcount: '143'
 ht-degree: 5%
 ---
 
@@ -12,6 +12,7 @@ ht-degree: 5%
 
 + [개요](/help/overview/overview.md)
 + 시작하기 {#build-first-app}
+  + [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md)
   + [앱 만들기](/help/guides/create-app.md)
   + [작업 만들기](/help/guides/creating-actions.md)
   + [앱 연결 방법](/help/guides/app-architecture.md)

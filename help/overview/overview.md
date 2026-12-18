@@ -1,10 +1,10 @@
 ---
 title: Adobe LLM 앱 개요
 description: Adobe LLM 앱의 정의, 작동 방식 및 앱 빌드를 시작하는 방법에 대해 알아봅니다.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '631'
-ht-degree: 0%
+source-wordcount: '676'
+ht-degree: 1%
 ---
 
 # Adobe LLM 앱 - 개요 {#adobe-llm-apps-an-overview}
@@ -13,7 +13,9 @@ ht-degree: 0%
 
 [!DNL Adobe LLM Apps]을(를) 사용하면 브랜드에서 [!DNL ChatGPT] 및 [!DNL Claude]과(와) 같은 지원되는 AI 지원 내에서 제품 검색, 가용성 확인 또는 서비스 예약과 같은 유용한 작업을 제공할 수 있습니다.
 
->[!VIDEO](https://video.tv.adobe.com/v/3504880/?captions=kor&learn=on&enablevpops)
+**이 가이드에서:** [!DNL LLM Apps]이(가) 수행하는 작업, 앱 이면의 주요 개념 및 첫 번째 앱 빌드를 시작하는 방법에 대해 알아봅니다.
+
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/)에서 [!DNL LLM Apps]을(를) 열거나 [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps)&#x200B;(으)로 바로 이동할 수 있습니다.
 
@@ -76,6 +78,8 @@ LLM 플랫폼이 작업을 호출할 때 실행되는 서버측 함수입니다.
 1. [앱을 만듭니다](/help/guides/create-app.md). **[!UICONTROL 플레이그라운드에서 시도]**&#x200B;를 선택하여 웹 사이트에서 준비된 앱을 만들거나 **[!UICONTROL LLM 앱 만들기]**&#x200B;를 선택하여 [!DNL Cloud Manager]에 추가된 고유한 저장소를 사용합니다.
 2. [작업을 만듭니다](/help/guides/creating-actions.md). 플레이그라운드 앱은 해당 작업을 자동으로 스테이징에 생성, 검토 및 배포합니다. 저장소가 있는 앱의 경우 플랫폼이 웹 사이트를 분석하고 작업을 생성하거나 직접 생성하도록 합니다.
 3. [앱 배포 및 테스트](/help/guides/deploy-your-app.md). 생성된 작업을 검토하고, 스테이지로 배포하고, 지원되는 LLM 플랫폼에서 테스트합니다.
+
+고유한 리포지토리를 사용하여 앱을 만들거나 변경하려면 특정 [!DNL Cloud Manager], Admin Console 및 AEM 권한이 필요합니다. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md)을 참조하세요.
 
 자동 생성은 샘플 비헤이비어의 시작점을 제공합니다. 고객이 앱을 사용할 수 있게 하기 전에 [처리기를 시스템에 연결](/help/guides/customize-handler.md)하고 [위젯을 사용자 지정](/help/guides/widgets.md)합니다.
 

@@ -1,10 +1,10 @@
 ---
 title: 앱 만들기
 description: 웹 사이트 또는 Cloud Manager에 추가된 자체 저장소를 사용하여 플레이그라운드에서 Adobe LLM 앱을 만듭니다.
-source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
+source-git-commit: 62aaf04d1baea91a6df4cf052a05831007a739e0
 workflow-type: tm+mt
-source-wordcount: '2451'
-ht-degree: 0%
+source-wordcount: '2546'
+ht-degree: 1%
 ---
 
 # 앱 만들기 {#create-first-app}
@@ -26,7 +26,7 @@ LLM 앱에는 작업 처리기와 위젯에 각각 하나씩 두 개의 저장�
 | | **[!UICONTROL 플레이그라운드에서 시도]** | **[!UICONTROL LLM 앱 만들기]** |
 |---|---|---|
 | 사용 대상 | 웹 사이트에서 빌드한 테스트 준비 앱으로 몇 분 안에 경험을 탐색할 수 있습니다. | 소유한 저장소에서 앱을 빌드합니다. |
-| 다음을 제공합니다. | 앱 이름, 웹 사이트 URL, AEM 프로그램 및 데이터 영역. | [!DNL Cloud Manager], 앱 이름 및 데이터 영역에 저장소 두 개가 추가되었습니다. |
+| 다음을 제공합니다. | 앱 이름, 웹 사이트 URL, AEM 프로그램 및 환경 및 데이터 영역. | [!DNL Cloud Manager], 앱 이름, AEM 환경 및 데이터 영역에 저장소 두 개가 추가되었습니다. 해당 환경에서 [사용 권한](/help/guides/permissions.md#own-repositories)도 필요합니다. |
 | 저장소 | Adobe이 [!DNL GitHub]에서 만들고 호스팅합니다. 공동 작업자를 초대하여 작업할 수 있습니다. | [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] 또는 [!DNL Azure DevOps]의 저장소입니다. |
 | 액션 | Adobe은 일반적으로 30~40분 내에 웹 사이트를 분석하고, 작업을 생성하고, 검토하고, 앱을 스테이지에 자동으로 배포합니다. | 앱 페이지에서 작업 생성을 시작하거나 직접 작업을 만든 다음 검토하고 배포합니다. |
 
@@ -37,16 +37,15 @@ UI는 플레이그라운드를 샌드박스 환경으로 설명합니다. 프로
 1. 시작 페이지에서 **[!UICONTROL 플레이그라운드에서 시도]**&#x200B;를 선택합니다. 또한 자신의 저장소가 있는 앱의 페이지에서 **앱 만들기** 옆에 있는 메뉴에서 **[!UICONTROL 플레이그라운드 앱 만들기]**&#x200B;를 선택할 수도 있습니다.
 1. **[!UICONTROL LLM 앱 이름]**&#x200B;을 입력하십시오. *Frescopa Coffee*&#x200B;와 같이 브랜드 또는 경험을 식별하는 이름을 사용하십시오.
 1. 브랜드 제품, 서비스 또는 고객 작업을 나타내는 공개 웹 사이트의 **[!UICONTROL 웹 사이트 URL]**&#x200B;을(를) 입력하십시오(예: `https://frescopa.coffee/`). 플랫폼은 이 웹 사이트를 분석하여 앱의 작업을 생성합니다. 분석 권한이 있는 웹 사이트를 사용합니다.
-1. **[!UICONTROL 웹 사이트 확인]**&#x200B;을 선택합니다. 플랫폼은 생성 중에 웹 사이트를 여는 것과 동일한 방식으로 최대 1분이 소요될 수 있습니다. **[!UICONTROL 웹 사이트에 도달하면 계속합니다.]** 가 표시됩니다. 확인 결과 웹 사이트에 연결할 수 없다고 보고되면 주소를 수정하고 다시 확인합니다.
-1. **[!UICONTROL 이 앱을 관리할 수 있는 사용자]**&#x200B;에서 AEM 프로그램을 선택하십시오. 해당 프로그램에서 AEM 개발자 역할을 가진 사용자는 앱을 만들고 배포할 수 있습니다. AEM 프로그램은 변경되지 않습니다.
+1. **[!UICONTROL 이 앱을 관리할 수 있는 사용자는 누구입니까?]**&#x200B;에서 앱이 속한 **[!UICONTROL AEM 프로그램]** 및 **[!UICONTROL AEM 환경]**&#x200B;을 선택하십시오. AEM 프로그램 및 환경은 변경되지 않습니다.
 1. **[!UICONTROL Application Insights 데이터 영역]**&#x200B;에서 **[!UICONTROL 미국(US)]** 또는 **[!UICONTROL 유럽(EU)]**&#x200B;을 선택하세요.
 1. **[!UICONTROL 앱 만들기]**&#x200B;를 선택합니다.
 
-![LLM 앱 만들기 — 앱 이름, 확인된 웹 사이트 URL, AEM 프로그램 및 데이터 영역이 있는 플레이그라운드 앱 세부 정보. 빨간색 윤곽선은 웹 사이트 URL 및 웹 사이트 확인 표시](/help/assets/guide-infrastructure/playground-app-details.png)
+![LLM 앱 만들기 — 앱 이름, 웹 사이트 URL, 선택한 AEM 프로그램 및 AEM 환경(이름 마스킹된), 데이터 영역이 있는 플레이그라운드 앱 세부 정보. 빨간색 윤곽선은 이 앱을 관리할 수 있는 사용자를 나타냅니다.](/help/assets/guide-infrastructure/playground-app-details.png)
 
 >[!IMPORTANT]
 >
->앱을 만든 후에는 AEM 프로그램 및 Application Insights 데이터 영역을 변경할 수 없습니다. 영역은 앱의 Application Insights 데이터가 저장되는 위치를 결정합니다.
+>앱을 만든 후에는 AEM 프로그램, AEM 환경 및 Application Insights 데이터 영역을 변경할 수 없습니다. 영역은 앱의 Application Insights 데이터가 저장되는 위치를 결정합니다.
 
 앱을 만들지 않고 나가려면 **[!UICONTROL 취소]**&#x200B;를 선택한 다음 **[!UICONTROL 취소]**&#x200B;를 선택하십시오.
 
@@ -103,9 +102,9 @@ Adobe은 [!DNL GitHub]에서 플레이그라운드 앱 저장소를 호스팅합
 
 ### 시작하기에 앞서 {#own-repositories-prerequisites}
 
-- 앱이 속할 [!DNL Cloud Manager] 프로그램에 대한 액세스 권한.
-- 두 개의 저장소, 즉 작업 처리기와 위젯에 대한 저장소가 있습니다. git 호스트가 생성한 README만 포함된 저장소를 포함하여 빈 저장소는 문제가 없습니다.
-- 두 저장소 [이(가) 개인 저장소로 Cloud Manager에 추가됨](https://experienceleague.adobe.com/ko/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)&#x200B;(소유권이 확인됨) 및 상태 **준비**. [!DNL Cloud Manager]은(는) 쓸 수 있어야 합니다. 읽기 전용 액세스 토큰으로는 충분하지 않습니다.
+- 앱이 속할 AEM 환경의 앱을 관리할 수 있는 권한: 해당 [!DNL Cloud Manager] 프로그램 액세스, **개발자** 역할, [!DNL App Builder] 권한 및 환경의 **AEM 관리자** 멤버십. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md)을 참조하세요.
+- 동일한 [!DNL Cloud Manager] 프로그램에 있는 두 개의 저장소, 즉 작업 처리기와 위젯에 대한 저장소가 있습니다. git 호스트가 생성한 README만 포함된 저장소를 포함하여 빈 저장소는 문제가 없습니다.
+- 두 저장소 [이(가) 개인 저장소로 Cloud Manager에 추가됨](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories)&#x200B;(소유권이 확인됨) 및 상태 **준비**. [!DNL Cloud Manager]은(는) 쓸 수 있어야 합니다. 읽기 전용 액세스 토큰으로는 충분하지 않습니다.
 
 직접 호스트하는 저장소만 나열됩니다. [!DNL Cloud Manager]에서 Adobe이 호스팅하는 저장소는 지원되지 않습니다.
 
@@ -147,7 +146,7 @@ Adobe은 [!DNL GitHub]에서 플레이그라운드 앱 저장소를 호스팅합
 
    ![위젯 인프라 설정 - 수동으로 위젯 저장소 선택을 통한 위젯 원본](/help/assets/guide-infrastructure/widget-source.png)
 
-2. **[!UICONTROL Cloud Manager 프로그램]**&#x200B;에서 위젯 리포지토리가 포함된 프로그램을 선택합니다. 작업 리포지토리의 프로그램과 다를 수 있습니다.
+2. **[!UICONTROL Cloud Manager 프로그램]**&#x200B;은(는) 작업 리포지토리의 프로그램이므로 변경할 수 없습니다.
 3. **[!UICONTROL Edge Delivery Services 저장소]**&#x200B;에서 위젯 저장소를 선택합니다. 작업 저장소를 선택하지 마십시오.
 4. **[!UICONTROL 저장소 유효성 검사]**&#x200B;를 선택합니다. 유효성 검사는 AEM 보일러판으로 빈 저장소를 초기화합니다. 기존 저장소는 호환되는 EDS 프로젝트여야 합니다.
 
@@ -157,7 +156,7 @@ Adobe은 [!DNL GitHub]에서 플레이그라운드 앱 저장소를 호스팅합
 
 [!DNL GitLab], [!DNL Bitbucket], [!DNL Azure DevOps] 또는 [!DNL GitHub Enterprise]에 있는 저장소의 경우 유효성 검사에서 [!DNL Cloud Manager]이(가) 리포지토리에 연결된 EDS 사이트를 찾습니다. 마법사가 **[!UICONTROL Edge Delivery Services 사이트]** 아래에 사이트를 표시합니다.
 
-![위젯 인프라 설정 — 위젯 리포지토리의 유효성을 검사했으며 Cloud Manager이 이 워크플로를 &#x200B;](/help/assets/guide-infrastructure/widget-repository.png)에 동기화하는 Edge Delivery Services 사이트
+![위젯 인프라 설정 — 위젯 리포지토리의 유효성을 검사했으며 Cloud Manager이 이 워크플로를 ](/help/assets/guide-infrastructure/widget-repository.png)에 동기화하는 Edge Delivery Services 사이트
 
 [!DNL Cloud Manager]은(는) 저장소의 코드를 해당 사이트에 동기화하므로 AEM 코드 동기화가 필요하지 않습니다. **[!UICONTROL 다음 단계]**&#x200B;를 선택합니다.
 
@@ -207,15 +206,18 @@ DA 권한 구성에 대한 자세한 내용은 [권한 및 보안](https://www.a
 마지막 마법사 단계는 **[!UICONTROL 앱 세부 정보]**&#x200B;입니다.
 
 1. **[!UICONTROL LLM 앱 이름]**&#x200B;을 입력하십시오. *Frescopa Coffee*&#x200B;와 같이 브랜드 또는 경험을 식별하는 이름을 사용하십시오.
-2. **[!UICONTROL 이 앱을 누가 관리할 수 있습니까?]**&#x200B;에서 작업 저장소의 프로그램이 표시됩니다. 여기서는 변경할 수 없습니다.
-3. **[!UICONTROL Application Insights 데이터 영역]**&#x200B;에서 **[!UICONTROL 미국(US)]** 또는 **[!UICONTROL 유럽(EU)]**&#x200B;을 선택하세요.
-4. **[!UICONTROL 앱 만들기]**&#x200B;를 선택합니다.
+2. **[!UICONTROL 이 앱을 관리할 수 있는 사용자는 누구입니까?]**&#x200B;에서 **[!UICONTROL AEM 프로그램]**&#x200B;은(는) 작업 저장소의 프로그램입니다. 여기서는 변경할 수 없습니다.
+3. **[!UICONTROL AEM 환경]**&#x200B;에서 앱이 속한 환경을 선택합니다. 앱은 이 환경에서 사용 권한을 상속받습니다. 사용자는 이 환경의 작성자 또는 게시를 위한 **AEM 관리자** 프로필의 **[!UICONTROL 사용자]** 아래에 나열되고 조직의 **개발자** 역할과 [!DNL App Builder] 액세스 권한도 있는 경우 앱을 관리할 수 있습니다. 이러한 요구 사항을 충족하는 환경만 나열됩니다. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md)을 참조하세요.
+4. **[!UICONTROL Application Insights 데이터 영역]**&#x200B;에서 **[!UICONTROL 미국(US)]** 또는 **[!UICONTROL 유럽(EU)]**&#x200B;을 선택하세요.
+5. **[!UICONTROL 앱 만들기]**&#x200B;를 선택합니다.
 
 >[!IMPORTANT]
 >
->앱을 만든 후에는 AEM 프로그램 및 Application Insights 데이터 영역을 변경할 수 없습니다. 영역은 앱의 Application Insights 데이터가 저장되는 위치를 결정합니다.
+>앱을 만든 후에는 AEM 프로그램, AEM 환경 및 Application Insights 데이터 영역을 변경할 수 없습니다. 영역은 앱의 Application Insights 데이터가 저장되는 위치를 결정합니다.
 
-사용 가능한 AEM 프로그램이 없는 경우 관리자에게 액세스 권한을 요청하십시오. 프로그램 로드가 실패하면 **[!UICONTROL 프로그램 로드 다시 시도]**&#x200B;를 선택하십시오.
+앱을 연결해도 AEM 프로그램 또는 환경에서 아무것도 변경되지 않습니다.
+
+사용 가능한 AEM 프로그램이 없는 경우 관리자에게 액세스 권한을 요청하십시오. 프로그램 로드가 실패하면 **[!UICONTROL 프로그램 로드 다시 시도]**&#x200B;를 선택하십시오. 적합한 환경이 없는 경우 관리자에게 [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#own-repositories)에 설명된 누락된 액세스 권한을 요청하십시오.
 
 마법사는 앱 페이지를 만든 후 엽니다. 앱을 만드는 동안 작업 생성을 **시작하지**&#x200B;합니다. 앱 페이지에서 시작하십시오.
 
@@ -227,7 +229,7 @@ Adobe LLM 앱 [!DNL GitHub] 앱으로 이전에 만든 앱은 기존 리포지�
 
 ## 다음 단계
 
-- **플레이그라운드 앱:** [테스트 링크를 사용하여 &#x200B;](#use-the-playground)한 다음 [처리기를 사용자 지정](/help/guides/customize-handler.md) 및 [위젯](/help/guides/widgets.md)합니다.
+- **플레이그라운드 앱:** [테스트 링크를 사용하여 ](#use-the-playground)한 다음 [처리기를 사용자 지정](/help/guides/customize-handler.md) 및 [위젯](/help/guides/widgets.md)합니다.
 - **리포지토리가 있는 앱:** [작업 만들기](/help/guides/creating-actions.md)를 사용하여 웹 사이트를 분석하거나 직접 작업을 만듭니다.
 
 액션 메타데이터, 핸들러, 위젯 및 배포된 MCP 서버 간의 관계에 대해서는 [앱이 함께 연결되는 방법](/help/guides/app-architecture.md)을 참조하십시오.

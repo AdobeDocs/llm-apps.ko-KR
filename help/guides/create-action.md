@@ -1,9 +1,9 @@
 ---
 title: 처음부터 작업 만들기
 description: Adobe LLM 앱에서 작업을 정의한 다음 AI 코딩 도우미를 사용하여 또는 손으로 핸들러와 EDS 위젯을 빌드하고 테스트한 다음 배포합니다.
-source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2431'
+source-wordcount: '2453'
 ht-degree: 0%
 ---
 
@@ -29,6 +29,7 @@ ht-degree: 0%
 
 - LLM 앱.
 - 앱의 핸들러 및 EDS 저장소에 액세스합니다. 플레이그라운드 앱의 경우 [자신을 공동 작업자로 초대](/help/guides/create-app.md#playground-repository-access)합니다.
+- 리포지토리가 있는 앱의 경우 [앱을 변경할 수 있는 권한](/help/guides/permissions.md#own-repositories)을(를) 사용합니다. 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되면 [읽기 전용 앱](/help/guides/permissions.md#read-only)을 참조하세요.
 
 ## 액션이 일치하는 방식
 

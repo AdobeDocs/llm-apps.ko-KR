@@ -1,9 +1,9 @@
 ---
 title: 앱 배포
 description: LLM 앱 UI를 사용하여 Adobe LLM 앱을 스테이징 및 프로덕션에 배포하는 방법에 대해 알아봅니다.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '458'
+source-wordcount: '486'
 ht-degree: 0%
 ---
 
@@ -16,6 +16,8 @@ ht-degree: 0%
 생성된 작업을 검토하거나 연결된 리포지토리에 고유한 처리기 코드를 푸시한 후에는 [!DNL LLM Apps]에서 앱을 배포합니다. 생성된 작업의 경우 배포하기 전에 생성된 작업을 검토하고 병합합니다.
 
 **이 안내서에서:** 앱을 스테이지에 배포하고, 배포 결과를 확인하고, 테스트를 위해 MCP 서버 URL을 복사하는 방법에 대해 알아봅니다. 테스트가 성공한 후 프로덕션에 배포합니다.
+
+리포지토리를 사용하여 앱을 배포하려면 [앱을 변경할 수 있는 권한](/help/guides/permissions.md#own-repositories)이 필요합니다. 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되면 **[!UICONTROL 배포]**&#x200B;를 사용할 수 없습니다. [읽기 전용 앱](/help/guides/permissions.md#read-only)을 참조하세요.
 
 ## 배포 시작
 
@@ -40,9 +42,9 @@ ht-degree: 0%
 
 ## 성공적인 배포 후
 
-모든 단계가 완료되면 대화 상자에 **배포가 성공함**&#x200B;이 표시됩니다.
+모든 단계가 완료되면 대화 상자에 **[!UICONTROL 배포가 성공함]**&#x200B;이 표시됩니다.
 
-대화 상자를 닫으려면 **닫기**&#x200B;를 선택합니다. 앱 세부 정보 페이지에서 **[!UICONTROL 앱 테스트]**&#x200B;로 스크롤합니다.
+대화 상자를 닫으려면 **[!UICONTROL 닫기]**&#x200B;를 선택합니다. 앱 세부 정보 페이지에서 **[!UICONTROL 앱 테스트]**&#x200B;로 스크롤합니다.
 
 ![앱 세부 정보 — MCP 서버 URL 복사](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 

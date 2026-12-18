@@ -1,9 +1,9 @@
 ---
 title: 기존 앱 업그레이드
 description: Adobe Analytics 또는 Customer Journey Analytics을 활성화하기 전에 이전 Adobe LLM 앱의 런타임과 EDS SDK을 업데이트합니다.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '806'
+source-wordcount: '831'
 ht-degree: 0%
 ---
 
@@ -20,6 +20,8 @@ ht-degree: 0%
 ## 시작하기에 앞서 {#before-you-begin}
 
 핸들러 저장소 및 EDS 위젯이 있는 앱의 경우 앱에 연결된 EDS 저장소에 액세스해야 합니다. 플레이그라운드 앱의 경우 업데이트하기 전에 [자신을 공동 작업자로 초대](/help/guides/create-app.md#playground-repository-access)합니다. [플레이그라운드 리포지토리에서 작업](/help/guides/create-app.md#playground-repository-access)을(를) 참조하십시오.
+
+저장소를 사용하여 앱을 다시 배포하려면 [앱을 변경할 수 있는 권한](/help/guides/permissions.md#own-repositories)이 필요합니다. 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되면 [읽기 전용 앱](/help/guides/permissions.md#read-only)을 참조하세요.
 
 다른 앱을 만들 필요는 없습니다. 지원되는 버전 아래의 구성 요소만 업데이트합니다. [분석 설정 요구 사항](/help/guides/analytics-setup.md#setup-checklist)을 충족하는 기존 Adobe 구성을 다시 사용할 수 있습니다.
 

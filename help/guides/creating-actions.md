@@ -1,9 +1,9 @@
 ---
 title: 작업 만들기
 description: 공개 웹 사이트에서 Adobe LLM 앱 작업을 생성하거나, 생성 진행 상황을 따르거나, 생성된 작업을 검토하거나, 수동 작업 생성을 선택합니다.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1074'
+source-wordcount: '1104'
 ht-degree: 0%
 ---
 
@@ -25,6 +25,8 @@ ht-degree: 0%
 ## 액션 빌드 방법 선택
 
 이 선택 사항은 자체 저장소가 있는 앱에 적용됩니다. 앱 페이지를 엽니다.
+
+작업을 작성하거나 검토하려면 앱을 변경할 수 있는 권한이 필요합니다. 앱 페이지에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되면 이 컨트롤을 사용할 수 없습니다. [앱을 만들고 관리할 수 있는 권한](/help/guides/permissions.md#own-repositories)을 참조하세요.
 
 **[!UICONTROL 작업]** 섹션에서 **[!UICONTROL 작업을 작성하는 방법을 선택하세요.]** 은 두 가지 선택 사항을 제공합니다.
 

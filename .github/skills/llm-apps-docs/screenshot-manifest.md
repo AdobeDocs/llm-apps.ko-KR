@@ -1,8 +1,8 @@
 ---
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2435'
-ht-degree: 1%
+source-wordcount: '2517'
+ht-degree: 2%
 ---
 # 스크린샷 매니페스트
 
@@ -21,10 +21,10 @@ ht-degree: 1%
 
 출력 디렉터리: `help/assets/guide-infrastructure/`
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `create-options.png` | **LLM 앱 만들기** 및 **플레이그라운드에서 시도** 및 해당 캡션이 포함된 시작 페이지 머리글입니다. 인사말 마스크; 두 단추의 설명선 | 시작 페이지 - LLM 앱 만들기 및 플레이그라운드에서 시도 |
-| `playground-app-details.png` | 플레이그라운드 **앱 세부 정보** 대화 상자: 고정장치 이름, 공개 웹 사이트, **웹 사이트에 연결되었습니다.**, 선택한 프로그램이 없습니다. 웹 사이트 URL에서 호출하고 웹 사이트를 확인하십시오. 이후에 버리기 | 확인된 웹 사이트 URL을 사용하여 LLM 앱 - 플레이그라운드 앱 세부 정보 만들기 |
+| `playground-app-details.png` | 플레이그라운드 **앱 세부 정보** 대화 상자: 고정장치 이름, 공개 웹 사이트, AEM 프로그램 및 AEM 환경 선택(값 마스크), 관리자 메모, **이 앱을 관리할 수 있는 사용자**. 이후에 버리기 | AEM 프로그램 및 환경을 사용하여 LLM 앱 - 플레이그라운드 앱 세부 정보 만들기 |
 | `playground-home.png` | 설정 후 플레이그라운드 앱 페이지: 시작, 테스트 환경, 생성된 작업 카드, 배포에 대한 경로. 테스트 환경 URL 마스크, URL 복사, 작업 관리, 배포에 대한 설명선 | 플레이그라운드 앱 페이지 - 테스트 링크, 생성된 작업 및 배포 |
 | `playground-repository-access.png` | 설정 > 일반: 저장소(이름 마스킹된) 및 초대 행이 요약된 저장소 액세스이며 초대가 전송되지 않습니다. | 앱 설정 - 저장소 액세스 |
 | `action-repository.png` | Cloud Manager 프로그램 및 저장소를 선택했습니다. **저장소의 유효성을 검사했습니다**(마법사 헤더가 잘림) | 작업 인프라 설정 - Cloud Manager 프로그램 및 저장소 선택됨 |
@@ -32,7 +32,12 @@ ht-degree: 1%
 | `widget-repository.png` | GitHub가 아닌 위젯 리포지토리의 유효성을 검사했습니다. **Edge Delivery Services 사이트** 메모 | 위젯 인프라 설정 - 검증된 위젯 저장소 및 연결된 EDS 사이트 |
 | `settings-repositories.png` | 설정 > Cloud Manager 저장소 카드 및 연결된 사이트가 모두 있는 저장소 | 앱 설정 - 저장소 섹션 |
 
-`create-options.png`, `playground-app-details.png`, `playground-home.png` 및
+`playground-app-details.png`의 마지막 캡처: 2026-12-18, 통합 단계 내부의 로컬 UI(`main`, 9c1ccb1)
+무시된 저장되지 않은 마법사의 Shell, Frescopa 고정장치 값. 다음에서 사용:
+`/help/guides/permissions.md`. 프로덕션에서 아직 확인되지 않았습니다. **웹 사이트 확인** 컨트롤이 제거되었습니다.
+UI에서(b3c3251) 및 가 더 이상 문서화되지 않습니다.
+
+`create-options.png`, `playground-home.png`의 마지막 캡처
 `playground-repository-access.png`: 2026-11-26, 통합 단계 내부의 로컬 UI(`main`, cd2e7ba)
 셸(`experience-stage.adobe.com`), Frescopa 플레이그라운드 설치 앱. 프로덕션에서 아직 확인되지 않았습니다.
 캡처되지 않음: 플레이그라운드 설정 진행 페이지(앱 생성 필요) 및 자체 저장소
@@ -57,7 +62,7 @@ Git 소유. 프로그램, 저장소, 사이트 및 원본 값은 마스킹되고
 
 출력 디렉터리: `help/assets/guide-creating-actions/`
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `build-choice.png` | 빌드 작업이 자동으로 선택되었고, 공개 웹 사이트가 입력되었으며, 안정적인 시작 제어가 포함된 경우 다음과 같습니다. | 작업 - 자동 생성 선택 및 공개 웹 사이트 입력 |
 | `generating.png` | 생성 실행, 시간 예상 및 작업으로 이동 | 작업 - 생성 실행 중 |
@@ -78,7 +83,7 @@ Git 소유. 프로그램, 저장소, 사이트 및 원본 값은 마스킹되고
 
 출력 디렉터리: `help/assets/guide-create-action/`
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `action-basic-info.png` | 작업 세부 정보: 제품 검색, 코드 식별자, 설명, `category` 및 `query` 매개 변수 | 새 작업 만들기 - 작업 정보 및 입력 매개 변수가 있는 작업 세부 정보 |
 | `action-llm-settings.png` | 확장된 LLM 설정: 읽기 전용, idempotent, 오픈 월드 주석, 상태 텍스트, 가시성 | 새 작업 만들기 - LLM 설정 |
@@ -97,7 +102,7 @@ Git 소유. 프로그램, 저장소, 사이트 및 원본 값은 마스킹되고
 
 출력 디렉터리: `help/assets/guide-authentication/`
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `auth-core-settings.png` | 단계, 인증 사용, `https://auth.example.com`, `catalog:read`, `profile:read` 및 고급 설정 | 인증 - 인증을 활성화하고 핵심 설정을 완료합니다. |
 | `auth-per-action.png` | 없음, 필수, 선택 사항 및 지정된 범위를 표시하는 고정장치 작업 | 인증 - 각 작업에 대한 인증 모드 및 범위 선택 |
@@ -119,7 +124,7 @@ UI에 배포된 런타임 또는 현재와 충돌하는 경고가 표시되는 �
 `Good day`이(가) 있는 `GREETING_PREFIX`을(를) 예제 값으로 사용하고 `Howdy`을(를) 예제 값으로 사용합니다.
 대체 값입니다. 실제 구성 값을 캡처하지 마십시오.
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `variables-empty.png` | 빈 스테이지 작업 영역, Workspace 선택기 및 추가 | 변수 및 암호 - 빈 스테이지 작업 영역 |
 | `add-variable-dialog.png` | 저장하지 않은 GREETING_PREFIX 변수 및 현재 비밀 지원 알림 | 변수 또는 암호 추가 - GREETING_PREFIX 및 Good Day 입력 |
@@ -143,7 +148,7 @@ UI에 배포된 런타임 또는 현재와 충돌하는 경고가 표시되는 �
 실제 캡처가 정리되고 시각적으로 표시될 때까지 문서 이미지 링크 추가
 검토함.
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `extensions-tab.png` | ChatGPT 확장이 선택된 상태로 저장된 위젯 지원 작업 | ChatGPT 확장 프로그램 - 진입점, 표시 모드 및 작성기 언급 |
 | `global-thread-entrypoints.png` | 파일을 선택 취소한 상태로 홈 위젯에 대해 전역 및 스레드가 함께 선택됨 | ChatGPT 확장 프로그램 - 홈 작업에 대해 선택된 전역 및 스레드 |
@@ -153,7 +158,7 @@ UI에 배포된 런타임 또는 현재와 충돌하는 경고가 표시되는 �
 | `thread-entrypoint-open.png` | 대화 옆에 있는 홈 대시보드 | ChatGPT 대화 옆에서 홈 대시보드 열기 |
 | `file-entrypoint.png` | .csv 로 저장하지 않은 파일 진입점 | 파일 진입점 - CSV 파일에 대한 사용자 지정 뷰어 제공 |
 | `entrypoint-icon.png` | 작업의 선택된 진입점에서 공유한 저장되지 않은 선택적 아이콘 URL | Entrypoint 아이콘 - 선택적 공유 작업 아이콘 설정 |
-| `display-settings.png` | 모델 실행 환경 설정, 지원되는 리소스 모드 및 호스트 기본값에서 초기 표시 | 표시 모드 - 기본적으로 리소스 및 모델 실행 환경 설정 |
+| `display-settings.png` | 호스트 기본값에서 지원되는 리소스 표시 모드(인라인, 전체 화면) 및 **초기 표시**, 둘 다에 설명선. 저장되지 않은 **새 작업 만들기** 대화 상자(9c1ccb1의 로컬 UI `main`, 통합 셸 단계)에서 2026-12-18을 마지막으로 캡처했으나 이후에 취소됨 | 표시 모드 - 지원되는 모드 및 기본값으로 초기 표시 |
 | `composer-mentions.png` | 언급 토글이 켜진 검색 언급 텍스트 전용 작업 | 검색 언급 - 작성기 언급 활성화됨 |
 | `composer-mentions-query.png` | 선택적 문자열 쿼리 입력을 사용한 검색 언급 작업 세부 정보 | 검색 언급 - 쿼리라는 선택적 문자열 입력 |
 | `composer-mentions-conflict.png` | 기존 공급자의 이름을 지정하는 언급 전환 및 경고 비활성화 | 검색 언급이 이미 공급자이므로 작성기 언급을 사용할 수 없습니다. |
@@ -217,7 +222,7 @@ SDK 0.2.1. 이는 문서화된 베이스라인 버전이며, 다음을 모두 �
 
 출력 디렉터리: `help/assets/guide-analytics/`
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `analytics-settings.png` | 앱 설정, Analytics 탭, Analytics 활성화 켜기, 빈 데이터 스트림 ID, 요구 사항 확장, 변경 사항 저장 비활성화 | 앱 설정, Analytics 탭 - Analytics 활성화 켜짐, 빈 데이터 스트림 ID 필드 및 확장된 요구 사항 목록 |
 | `datastream-analytics-service.png` | 더미 보고서 세트 ID로 활성화된 데이터 수집, 서비스 추가, Adobe Analytics | 서비스 추가 - 예제 보고서 세트 ID로 활성화된 Adobe Analytics |
@@ -239,7 +244,7 @@ LLM 앱; 기타 모든 것에 대한 Experience League 링크. 조직 바꾸기
 
 출력 디렉터리: `help/assets/guide-submission/`
 
-| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안된 대체 텍스트 |
+| 파일 이름 | 상태 및 유용한 컨텍스트 | 제안 대체 텍스트 |
 |---|---|---|
 | `submission-card.png` | 프로덕션 배포 후 앱 페이지, 설정으로 제출 카드 준비 | 제출 준비 - 프로덕션 준비 상태 및 설정 |
 | `submission-setup.png` | 제출 준비 대화 상자, 설정 및 준비, 예: 게시자 세부 정보 및 두 아이콘 저장됨 | 설정 및 준비 - 게시자 및 법적 세부 정보, 승인 아이콘 및 변경 내용 저장 |

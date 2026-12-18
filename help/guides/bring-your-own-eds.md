@@ -2,9 +2,9 @@
 title: 나만의 Edge Delivery Services 프로젝트 가져오기
 description: 기존 Adobe Edge Delivery Services 프로젝트를 Adobe LLM 앱 작업에 연결합니다.
 hidefromtoc: true
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '901'
+source-wordcount: '926'
 ht-degree: 1%
 ---
 
@@ -28,6 +28,7 @@ ht-degree: 1%
 - 저장소에 종속성을 추가하고 블록을 만들 수 있는 권한입니다.
 - EDS 사이트에 대한 응답 헤더를 구성할 수 있는 권한입니다.
 - `structuredContent`을(를) 반환하는 핸들러가 있는 [!DNL LLM Apps]의 작업입니다.
+- 리포지토리가 있는 앱의 경우 [앱을 변경할 수 있는 권한](/help/guides/permissions.md#own-repositories)을(를) 사용합니다. 앱에 **[!UICONTROL 읽기 전용]**&#x200B;이 표시되면 [읽기 전용 앱](/help/guides/permissions.md#read-only)을 참조하세요.
 
 기존 리포지토리를 연결하면 플랫폼에서 `scripts/aem.js`, `blocks/`, `styles/styles.css` 및 `head.html`을(를) 확인합니다. 포함 또한 `scripts/scripts.js`을(를) 가져오고 내보낸 `decorateMain` 함수를 호출하여 블록을 준비합니다. EDS 블록 로드 계약을 그대로 유지합니다. 필요한 파일만으로는 심하게 맞춤화된 프로젝트가 올바로 렌더링되는지 확인할 수 없습니다.
 
@@ -148,7 +149,7 @@ EDS 구성에 대한 자세한 내용은 [구성 서비스](https://aem.live/doc
 
 ## 작업 구성
 
-[!DNL LLM Apps]에서 작업을 열고 **[!UICONTROL LLM 위젯 세부 정보]**&#x200B;를 선택합니다. **[!UICONTROL 위젯 정보]**&#x200B;에서 **[!UICONTROL 위젯 유형]**&#x200B;을(를) **[!UICONTROL EDS]**(으)로 설정한 다음 **[!UICONTROL 템플릿 URL]**&#x200B;을(를) 확장합니다.
+[!DNL LLM Apps]에서 작업을 열고 **[!UICONTROL LLM 위젯 세부 정보]**&#x200B;를 선택합니다. **[!UICONTROL 위젯 정보]**&#x200B;에서 **[!UICONTROL 위젯 유형]**&#x200B;을(를) **[!UICONTROL Edge Delivery Services 블록]**(으)로 설정한 다음 **[!UICONTROL 템플릿 URL]**&#x200B;을(를) 확장합니다.
 
 다음을 입력합니다.
 
